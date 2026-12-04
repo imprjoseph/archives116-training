@@ -458,12 +458,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <div class="err">請選擇或填寫職稱</div>
             </div>
             <div class="full" data-field="meal" id="mealRow">
-              <label class="f">午餐需求<span class="req">*</span><span class="opt">實體場次適用</span></label>
+              <label class="f">用餐葷素<span class="req">*</span><span class="opt">實體場次提供午餐</span></label>
               <div class="radio-row">
-                <label><input type="radio" name="meal" value="葷食" checked> 葷食</label>
+                <label><input type="radio" name="meal" value="葷食"> 葷食</label>
                 <label><input type="radio" name="meal" value="素食"> 素食</label>
                 <label><input type="radio" name="meal" value="不需用餐"> 不需用餐</label>
               </div>
+              <div class="err">請選擇葷食、素食或不需用餐</div>
             </div>
           </div>
         </fieldset>
@@ -724,6 +725,7 @@ const rules = {
   title: ()=> !!form.title.value && (form.title.value!=="其他" || form.titleOther.value.trim().length>=2),
   idNo:  ()=> !creditCb.checked || checkTwId(form.idNo.value.trim()),
   creditType: ()=> !creditCb.checked || !!form.creditType.value,
+  meal:  ()=> mealRow.style.display==="none" || !!form.meal.value,
   agree: ()=> form.agree.checked
 };
 function validate(key){
