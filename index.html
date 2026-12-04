@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#16325c">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <style>
 :root{
   --paper:#f7f3ea;      /* 米白底 */
@@ -384,9 +383,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div><div class="sec-tag">GUIDELINES</div><h2>報名須知</h2></div>
     </div>
     <div class="notes">
-      <div class="note"><h4>報名與錄取</h4><p>依各梯報名期間受理，截止後 3 日內彙整名冊送檔案管理局審核，核定後 3 日內以 Email 寄發錄取及注意事項。</p></div>
+      <div class="note"><h4>報名與錄取</h4><p>送出報名後會收到「已收到報名資料」通知。截止後 3 日內彙整名冊送檔案管理局審核，核定後 3 日內以 Email 寄發「報名成功通知」（附報到 QR Code）或感謝函。</p></div>
       <div class="note"><h4>學習時數／教育學分</h4><p>需申請學習時數或教育學分者，請於表單開啟「申請學分」並完整填寫身分證字號等資料，以利課後登錄。</p></div>
-      <div class="note"><h4>課前準備與簽到退</h4><p>講義於活動前一週開放下載；實體場次每日以報名確認信中的 QR Code 簽到、簽退，並提供午餐；視訊場次請事先測試網路及設備。</p></div>
+      <div class="note"><h4>課前準備與簽到退</h4><p>講義於活動前一週開放下載；開課前 2 個工作天寄發課前提醒；實體場次每日以報名成功通知中的 QR Code 簽到、簽退，並提供午餐；視訊場次請事先測試網路及設備。</p></div>
     </div>
   </div>
 </section>
@@ -508,7 +507,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <h5>個人資料蒐集、處理及利用告知事項</h5>
             <p style="margin:0 0 8px">依據《個人資料保護法》第 8 條規定，於您提供個人資料前，告知下列事項：</p>
             <ol>
-              <li><b>蒐集機關及執行單位：</b>國家發展委員會檔案管理局（以下稱檔案管理局）；受託執行報名作業之廠商【執行廠商名稱】。</li>
+              <li><b>蒐集機關及執行單位：</b>國家發展委員會檔案管理局（以下稱檔案管理局）；受託執行報名作業之廠商新動力公共關係顧問股份有限公司（以下稱新動力公關）。</li>
               <li><b>蒐集目的：</b>辦理「116 年度檔案立案編目與清理鑑定研習班」之報名、錄取審核、課務聯繫、通知、餐飲安排、保險、出席紀錄、研習證明及學習時數／教育學分登錄（法定特定目的代號：109 教育或訓練行政、002 人事管理）。</li>
               <li><b>個人資料類別：</b>姓名、聯絡電話、Email、服務單位、職稱、飲食需求；申請學分者另含身分證字號（C001 辨識個人者、C003 政府資料中之辨識者、C061 現行之受僱情形）。</li>
               <li><b>利用期間：</b>自蒐集日起至本研習班履約完成並依檔案管理局指示移交後，即予刪除或銷毀，最遲不逾契約約定期限。</li>
@@ -536,13 +535,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <div class="done" id="done" tabindex="-1">
         <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
-        <h3>報名資料已送出</h3>
-        <p id="mailNote">感謝您的報名！報名確認信將於數分鐘內寄至您的 Email（若未收到，請檢查垃圾郵件匣）。</p>
-        <p>本畫面為<b>報名確認</b>，錄取結果將於報名截止後經檔案管理局核定再另行通知。</p>
+        <h3>已收到您的報名資料</h3>
+        <p id="mailNote">「已收到報名資料」通知信將於數分鐘內寄至您的 Email（若未收到，請檢查垃圾郵件匣）。</p>
         <div class="ticket" id="ticket"></div>
-        <p style="font-weight:700;color:var(--navy);margin-top:8px">您的報到 QR Code</p>
-        <p style="font-size:14px">確認信中也附有相同 QR Code；實體課程每日請出示給工作人員掃描簽到、簽退。建議截圖保存。</p>
-        <div class="qr-list" id="qrList"></div>
+        <p>報名截止後將依檔案管理局錄取原則審核，並以 Email 通知結果：<br>
+          <b>報名成功者</b>將收到含個人報到 QR Code 的「報名成功通知」；開課前 2 個工作天另寄課前提醒。</p>
         <div><button class="btn btn-ghost" id="againBtn" type="button">再報名一位</button></div>
       </div>
     </div>
@@ -558,10 +555,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <details><summary>可以同時報名多個梯次嗎？</summary><p>可以複選，但最終錄取依檔案管理局錄取原則辦理，可能優先錄取尚未參訓者。</p></details>
       <details><summary>不需要學分，也要填身分證字號嗎？</summary><p>不需要。僅開啟「申請學習時數／教育學分」時才須填寫身分證字號。</p></details>
       <details><summary>視訊課程需要什麼設備？</summary><p>需具備可穩定上網的電腦、喇叭或耳機；平台連結及測試說明將於錄取通知中提供。</p></details>
-      <details><summary>報名資料填錯了怎麼辦？</summary><p>請於上班時間（08:30–17:30）聯繫報名窗口，告知報名編號以協助更正，請勿重複送出。</p></details>
+      <details><summary>報名資料填錯了怎麼辦？</summary><p>請於服務時間（週一至週五 09:30–18:30）聯繫報名窗口，告知報名編號以協助更正，請勿重複送出。</p></details>
     </div>
     <div class="contact">
-      <div class="box"><h4>報名及課程諮詢</h4><p>【執行廠商名稱】報名窗口<br>電話：【待填】｜Email：【待填】<br>服務時間：週一至週五 08:30–17:30</p></div>
+      <div class="box"><h4>報名及課程諮詢</h4><p>116年度檔案研習班秘書處 報名窗口<br>電話：<a href="tel:+886227635666,114">02-2763-5666 #114</a><br>Email：<a href="mailto:yuki@impr.com.tw">yuki@impr.com.tw</a><br>服務時間：週一至週五 09:30–18:30</p></div>
       <div class="box"><h4>主辦單位</h4><p>國家發展委員會檔案管理局<br>承辦人：【待填】</p></div>
     </div>
   </div>
@@ -570,7 +567,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>主辦｜國家發展委員會檔案管理局　　執行｜【執行廠商名稱】</span>
+    <span>主辦｜國家發展委員會檔案管理局　　執行｜新動力公共關係顧問股份有限公司</span>
     <span>© 116 年度檔案立案編目與清理鑑定研習班</span>
   </div>
 </footer>
@@ -583,7 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 /* ================= 設定區（只需修改這裡） ================= */
 // 部署 Google Apps Script 後取得的網頁應用程式網址（…/exec）。留空則為「示範模式」，不會真的寫入。
-const GAS_URL = "";
+const GAS_URL = "https://script.google.com/macros/s/AKfycby0N0whco1ejHHnioDIRNG2IQ8QNuEKu4is-Puz_VmPegDhFbnf4k8lndVLsw5VYKu_/exec";
 
 // 地點：除線上、高雄、台中，其他場都在檔管局
 const VENUES = {
@@ -804,15 +801,8 @@ function showDone(p, r){
      <div><b>課別：</b>${p.sessions.map(s=>esc(s.title)).join("、")}</div>
      ${p.credit==="是"?`<div><b>申請學分：</b>${esc(p.creditType)}（${esc(maskId(p.idNo))}）</div>`:""}
      ${r.skipped && r.skipped.length?`<div style="color:#b4412f"><b>已報名過、本次略過：</b>${r.skipped.map(esc).join("、")}</div>`:""}`;
-  if(r.demo) document.getElementById("mailNote").innerHTML = "示範模式：未實際寄出確認信。串接 Google Sheet 後，系統會自動寄出含 QR Code 的確認信。";
-  document.getElementById("qrList").innerHTML = (r.tickets||[]).map(t=>{
-    let img = "";
-    if(t.venue==="線上視訊") img = '<div class="online">線上課程<br>連結另行通知</div>';
-    else if(window.qrcode){ const q=qrcode(0,"M"); q.addData(t.url); q.make(); img = q.createImgTag(6,0).replace("<img",'<img alt="報到 QR Code"'); }
-    else img = `<div class="online"><a href="${esc(t.url)}">開啟報到憑證</a></div>`;
-    return `<div class="qr-item">${img}<b>${esc(t.title)}</b><span>${esc(t.when||t.date||"")}</span></div>`;
-  }).join("");
-  d.classList.add("show"); d.focus();
+  if(r.demo) document.getElementById("mailNote").innerHTML = "示範模式：未實際寫入，也不會寄出通知信。";
+    d.classList.add("show"); d.focus();
   d.scrollIntoView({behavior:"smooth", block:"center"});
 }
 document.getElementById("againBtn").addEventListener("click", ()=>{
