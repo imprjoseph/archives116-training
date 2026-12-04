@@ -4,69 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>現場報到｜116年度檔案研習班</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<meta name="theme-color" content="#16325c">
+<title>現場簽到退｜116年度檔案研習班</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <style>
-:root{--paper:#f7f3ea;--card:#fffdf8;--navy:#16325c;--navy-2:#24477d;--teal:#1f8a83;--teal-soft:#d9efec;--amber:#e8a23a;--amber-soft:#fbecd2;--ink:#1f2633;--muted:#5d6676;--line:#ddd4c2;--red:#b4412f;--red-soft:#f8e1dc}
+:root{--paper:#f7f3ea;--card:#fffdf8;--navy:#16325c;--navy-2:#24477d;--teal:#1f8a83;--teal-soft:#d9efec;--amber:#e8a23a;--amber-soft:#fbecd2;--ink:#1f2633;--muted:#5d6676;--line:#ddd4c2;--red:#b4412f;--red-soft:#f8e1dc;--mode:var(--teal)}
+body.out{--mode:#c0711c}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10}
+body{margin:0;font-family:"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10}
 header b{font-size:15.5px}
 header small{display:block;color:#8fd6cf;font-size:12px}
 header button{background:transparent;color:#c7d3e6;border:1px solid #3d5a8a;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 h2{color:var(--navy);font-size:19px;margin:0 0 12px}
 label{display:block;font-weight:500;font-size:14px;margin:10px 0 5px}
 input,select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,138,131,.18)}
 .btn{appearance:none;border:0;font:inherit;font-weight:700;border-radius:99px;padding:12px 22px;cursor:pointer;font-size:15.5px}
 .btn-pri{background:var(--amber);color:#2b1d04}
-.btn-navy{background:var(--navy);color:#fff}
+.btn-mode{background:var(--mode);color:#fff}
 .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .btn-sm{padding:7px 16px;font-size:14px}
 .btn[disabled]{opacity:.5}
 .err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
-.stat span{font-size:12.5px;color:var(--muted)}
+.mode{display:grid;grid-template-columns:1fr 1fr;background:#e7dfcd;border-radius:16px;padding:5px;margin-bottom:12px}
+.mode button{border:0;background:transparent;font:inherit;font-weight:900;font-size:19px;padding:12px;border-radius:12px;color:var(--muted);cursor:pointer;letter-spacing:.1em}
+.mode button.on[data-m=in]{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(31,138,131,.35)}
+.mode button.on[data-m=out]{background:#c0711c;color:#fff;box-shadow:0 4px 12px rgba(192,113,28,.35)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.25}
+.stat span{font-size:12px;color:var(--muted)}
 .stat.q b{color:var(--amber)}
 
-.tabs{display:flex;background:#efe8d8;border-radius:99px;padding:4px;margin-bottom:14px}
+.tabs{display:flex;background:#efe8d8;border-radius:99px;padding:4px;margin-bottom:12px}
 .tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:9px;border-radius:99px;color:var(--muted);cursor:pointer}
 .tabs button.on{background:var(--navy);color:#fff}
 
-#reader{width:100%;border-radius:14px;overflow:hidden;background:#0f2342;min-height:260px}
-#reader video{border-radius:14px}
-.flash{border-radius:14px;padding:14px 16px;margin-top:12px;font-size:16px;display:none}
-.flash.show{display:block;animation:pop .25s}
+.scanbox{position:relative;border-radius:14px;overflow:hidden;background:#0f2342;aspect-ratio:4/3;border:4px solid var(--mode)}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanbox .frame{position:absolute;inset:16%;border:3px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 999px rgba(15,35,66,.35)}
+.scanbox .badge-mode{position:absolute;top:10px;left:10px;background:var(--mode);color:#fff;font-weight:900;padding:3px 12px;border-radius:99px;font-size:14px;z-index:2}
+.scanbox .msg{position:absolute;inset:0;display:grid;place-items:center;color:#c7d3e6;text-align:center;padding:20px;font-size:14px}
+#reader{width:100%}
+.flash{border-radius:14px;padding:12px 16px;margin-top:10px;font-size:15.5px;display:none}
+.flash.show{display:block;animation:pop .2s}
 .flash.ok{background:var(--teal-soft);border:2px solid var(--teal)}
+body.out .flash.ok{background:#fbe8d2;border-color:#c0711c}
 .flash.warn{background:var(--amber-soft);border:2px solid var(--amber)}
 .flash.bad{background:var(--red-soft);border:2px solid var(--red)}
-.flash .n{font-size:22px;font-weight:900;color:var(--navy)}
+.flash .n{font-size:24px;font-weight:900;color:var(--navy)}
 @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
-.scan-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.scan-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
 .pill{font-size:13px;padding:3px 10px;border-radius:99px;background:#efe8d8;color:var(--muted)}
 .pill.sync{background:var(--amber-soft);color:#7a4f0c}
 .pill.off{background:var(--red-soft);color:var(--red)}
 
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line)}
 .list li:last-child{border-bottom:0}
-.list .who b{color:var(--navy)}
-.list .who div{font-size:13px;color:var(--muted)}
+.who b{color:var(--navy);font-size:16px}
+.who div{font-size:13px;color:var(--muted)}
+.who mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 1px}
 .badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.b-ok{background:var(--teal-soft);color:var(--teal)}
+.b-in{background:var(--teal-soft);color:var(--teal)}
+.b-out{background:#fbe8d2;color:#9a5512}
 .b-wait{background:var(--amber-soft);color:#7a4f0c}
 .b-dup{background:#e6ebf3;color:var(--navy-2)}
 .b-bad{background:var(--red-soft);color:var(--red)}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:12px}
 
-/* 學員憑證 */
 .ticket{text-align:center}
 .ticket .qr{display:inline-block;background:#fff;padding:14px;border-radius:14px;border:1.5px dashed var(--teal);margin:12px 0}
 .ticket .qr img{display:block;width:240px;height:240px;image-rendering:pixelated}
@@ -75,106 +89,111 @@ input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 
 </head>
 <body>
 <header>
-  <div><b>現場報到系統</b><small id="hdrSession">116 年度檔案立案編目與清理鑑定研習班</small></div>
+  <div><b>現場簽到退系統</b><small id="hdrSession">116 年度檔案立案編目與清理鑑定研習班</small></div>
   <button id="logoutBtn" class="hidden">登出</button>
 </header>
 
 <main>
-  <!-- 學員開啟自己的 QR 連結時 -->
   <section id="viewTicket" class="card ticket hidden">
     <h2>報到憑證</h2>
-    <p style="color:var(--muted);margin:0">請於報到處出示此 QR Code，由工作人員掃描完成報到。</p>
+    <p style="color:var(--muted);margin:0">每日上課請於報到處出示此 QR Code，由工作人員掃描簽到、簽退。</p>
     <div class="qr" id="ticketQr"></div>
-    <p style="font-size:13px;color:var(--muted);margin:0">此憑證為個人專用，請勿轉傳。<br>工作人員請點右上方「工作人員登入」。</p>
+    <p style="font-size:13px;color:var(--muted);margin:0">此憑證為個人專用，請勿轉傳。</p>
     <p><button class="btn btn-ghost btn-sm" id="staffLoginBtn">工作人員登入</button></p>
   </section>
 
-  <!-- 工作人員登入 -->
   <section id="viewLogin" class="card hidden">
     <h2>工作人員登入</h2>
     <label for="pin">報到密碼</label>
     <input id="pin" type="password" inputmode="numeric" autocomplete="off">
     <label for="staff">工作人員姓名</label>
-    <input id="staff" type="text" placeholder="例：王小明（記錄於報到人員欄）">
-    <label for="sessionSel">報到場次</label>
+    <input id="staff" type="text" placeholder="例：王小明（記錄於簽到退紀錄）">
+    <label for="sessionSel">場次</label>
     <select id="sessionSel"><option value="">載入中…</option></select>
     <div class="err" id="loginErr"></div>
-    <button class="btn btn-pri" id="loginBtn" style="width:100%;margin-top:6px">開始報到</button>
+    <button class="btn btn-pri" id="loginBtn" style="width:100%;margin-top:6px">下載名單並開始</button>
   </section>
 
-  <!-- 報到作業 -->
   <section id="viewDesk" class="hidden">
+    <div class="mode" role="radiogroup" aria-label="簽到或簽退">
+      <button class="on" data-m="in" role="radio" aria-checked="true">簽 到</button>
+      <button data-m="out" role="radio" aria-checked="false">簽 退</button>
+    </div>
     <div class="stats">
-      <div class="stat"><b id="sTotal">–</b><span>報名／錄取</span></div>
-      <div class="stat"><b id="sChecked">–</b><span>已報到</span></div>
+      <div class="stat"><b id="sTotal">–</b><span>名單</span></div>
+      <div class="stat"><b id="sIn">–</b><span>今日簽到</span></div>
+      <div class="stat"><b id="sOut">–</b><span>今日簽退</span></div>
       <div class="stat q"><b id="sQueue">0</b><span>待寫入</span></div>
     </div>
 
     <div class="tabs" role="tablist">
       <button class="on" data-tab="scan" role="tab">連續掃描</button>
-      <button data-tab="search" role="tab">查詢報到</button>
+      <button data-tab="search" role="tab">查詢</button>
     </div>
 
     <div class="card" id="tabScan">
-      <div id="reader"></div>
+      <div class="scanbox"><video id="video" playsinline muted></video><div class="frame"></div>
+        <span class="badge-mode" id="modeBadge">簽到</span><div class="msg" id="camMsg">啟動相機中…</div></div>
       <div class="flash" id="flash" role="status" aria-live="assertive"></div>
       <div class="scan-bar">
         <span class="pill" id="syncPill">已同步</span>
         <span style="display:flex;gap:8px">
           <button class="btn btn-ghost btn-sm" id="camBtn">切換鏡頭</button>
-          <button class="btn btn-navy btn-sm" id="flushBtn">立即寫入</button>
+          <button class="btn btn-mode btn-sm" id="flushBtn">立即寫入</button>
         </span>
       </div>
     </div>
 
     <div class="card hidden" id="tabSearch">
       <label for="q" style="margin-top:0">輸入姓名或單位的任一字</label>
-      <input id="q" type="search" placeholder="例：明、王小、文化局、臺中" autocomplete="off">
-      <ul class="list" id="searchList" style="margin-top:8px"></ul>
+      <input id="q" type="search" placeholder="例：明、文化局、臺中" autocomplete="off">
+      <ul class="list" id="searchList" style="margin-top:6px"></ul>
     </div>
 
     <div class="card">
-      <h2 style="font-size:16px;margin-bottom:6px">本機報到紀錄</h2>
+      <h2 style="font-size:16px;margin-bottom:4px">本機紀錄</h2>
       <ul class="list" id="logList"><li class="empty">尚無紀錄</li></ul>
     </div>
   </section>
 </main>
 
 <script>
-/* ===== 設定：填入 Google Apps Script 網頁應用程式網址（…/exec）。留空＝示範模式 ===== */
+/* ===== 設定：填入 Google Apps Script 網頁應用程式網址（…/exec）。留空＝示範模式（密碼 123456） ===== */
 const GAS_URL = "";
-/* ======================================================================== */
+/* ============================================================================================ */
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LS = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set:(k,v)=>{try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
-const now = () => { const d=new Date(), p=n=>String(n).padStart(2,"0");
-  return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+const LS = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}},
+             set:(k,v)=>{try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
+const pad = n => String(n).padStart(2,"0");
+const now = () => { const d=new Date(); return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+const TYPE = {in:"簽到", out:"簽退"};
 
-/* ---------- 示範資料 ---------- */
-const DEMO_SESSIONS = [{id:"C-A1",title:"C 級｜立案編目組 第 1 梯"},{id:"B-TC",title:"B 級｜實體 臺中場"},{id:"B-AR",title:"B 級｜實體 檔管局場"}];
-const DEMO_PEOPLE = [
-  {token:"a1b2c3d4e5f6a7b8c9d0",regNo:"R116-0001",name:"王小明",org:"新北市政府秘書處",sessionId:"C-A1",session:"C 級｜立案編目組 第 1 梯",phone:"0912345678"},
-  {token:"b1b2c3d4e5f6a7b8c9d0",regNo:"R116-0002",name:"陳美玲",org:"臺中市政府文化局",sessionId:"C-A1",session:"C 級｜立案編目組 第 1 梯",phone:"0922333444"},
-  {token:"c1b2c3d4e5f6a7b8c9d0",regNo:"R116-0003",name:"林志豪",org:"高雄市政府研考會",sessionId:"B-TC",session:"B 級｜實體 臺中場",phone:"0933555666"}
-];
-const demoChecked = {};
+/* ---------- 示範模式 ---------- */
+const DEMO = {
+  sessions:[{id:"C-A1",title:"C 級｜立案編目組 第 1 梯"},{id:"B-TC",title:"B 級｜實體 臺中場"}],
+  people:[
+    {t:"a1b2c3d4e5f6a7b8c9d0",r:"R116-0001",n:"王小明",o:"新北市政府秘書處",sid:"C-A1"},
+    {t:"b1b2c3d4e5f6a7b8c9d0",r:"R116-0002",n:"陳美玲",o:"臺中市政府文化局",sid:"C-A1"},
+    {t:"d1b2c3d4e5f6a7b8c9d0",r:"R116-0004",n:"張文華",o:"國史館",sid:"C-A1"},
+    {t:"c1b2c3d4e5f6a7b8c9d0",r:"R116-0003",n:"林志豪",o:"高雄市政府研考會",sid:"B-TC"}],
+  att:{}
+};
 async function demoApi(p){
-  await new Promise(r=>setTimeout(r,250));
-  if(p.action==="sessions") return {ok:true, sessions:DEMO_SESSIONS};
-  if(p.action!=="sessions" && p.pin!=="123456") return {ok:false, error:"報到密碼錯誤（示範模式密碼 123456）"};
+  await new Promise(r=>setTimeout(r,150));
+  if(p.action==="sessions") return {ok:true, sessions:DEMO.sessions};
+  if(p.pin!=="123456") return {ok:false, error:"報到密碼錯誤（示範模式密碼 123456）"};
   if(p.action==="verify") return {ok:true};
-  const info = x => ({...x, checkedAt:demoChecked[x.token]||""});
-  if(p.action==="stats"){ const L=DEMO_PEOPLE.filter(x=>!p.session||x.sessionId===p.session); return {ok:true,total:L.length,admitted:L.length,checked:L.filter(x=>demoChecked[x.token]).length}; }
-  if(p.action==="lookup"){ const q=p.q.trim(); return {ok:true, list:DEMO_PEOPLE.filter(x=>(!p.session||x.sessionId===p.session)&&(x.name.includes(q)||x.org.includes(q)||x.regNo===q.toUpperCase()||(q.length>=4&&x.phone.endsWith(q)))).map(info)}; }
+  if(p.action==="roster") return {ok:true, list:DEMO.people.filter(x=>x.sid===p.session).map(x=>({...x, s:"錄取", i:DEMO.att[x.t]?.i||"", x:DEMO.att[x.t]?.o||""}))};
   if(p.action==="checkinBatch") return {ok:true, results:p.items.map(it=>{
-    const x = DEMO_PEOPLE.find(y=>y.token===it.t);
-    if(!x) return {t:it.t, ok:false, error:"查無此報到碼"};
-    if(p.session && x.sessionId!==p.session) return {t:it.t, ok:false, wrongSession:true, error:"非本場次（"+x.session+"）", info:info(x)};
-    if(demoChecked[x.token]) return {t:it.t, ok:true, already:true, info:info(x)};
-    demoChecked[x.token]=it.at; return {t:it.t, ok:true, already:false, info:info(x)};
+    const x=DEMO.people.find(y=>y.t===it.t); if(!x) return {t:it.t,type:it.type,ok:false,error:"查無此報到碼"};
+    const info={n:x.n,o:x.o};
+    if(x.sid!==p.session) return {t:it.t,type:it.type,ok:false,error:"非本場次",info};
+    const m=DEMO.att[x.t]=DEMO.att[x.t]||{}, k=it.type==="out"?"o":"i";
+    if(m[k]) return {t:it.t,type:it.type,ok:true,already:true,at:m[k],info};
+    m[k]=it.at.slice(11); return {t:it.t,type:it.type,ok:true,already:false,at:m[k],warn:it.type==="out"&&!m.i?"今日未簽到":"",info};
   })};
-  return {ok:false,error:"未知"};
 }
 async function api(p){
   if(!GAS_URL) return demoApi(p);
@@ -183,159 +202,216 @@ async function api(p){
 }
 
 /* ---------- 狀態 ---------- */
-let auth = LS.get("ck_auth", null);      // {pin, staff, session, sessionTitle}
-let queue = LS.get("ck_queue", []);      // [{t, at}]
-let log = LS.get("ck_log", []);          // [{t, at, state, name, org, msg}]
+let auth = LS.get("ck_auth", null);       // {pin, staff, session, sessionTitle}
+let roster = LS.get("ck_roster", []);     // [{t,n,o,r,s,i,x}]
+let rmap = {};
+let queue = LS.get("ck_queue", []);       // [{t, at, type}]
+let log = LS.get("ck_log", []);           // [{t, at, type, state, n, o, msg}]
+let mode = "in";
 const urlToken = new URLSearchParams(location.search).get("t");
+const indexRoster = () => { rmap = {}; roster.forEach(p => rmap[p.t] = p); };
+indexRoster();
 
-function show(view){
-  ["viewTicket","viewLogin","viewDesk"].forEach(v=>$(v).classList.toggle("hidden", v!==view));
-  $("logoutBtn").classList.toggle("hidden", view!=="viewDesk");
+function show(v){
+  ["viewTicket","viewLogin","viewDesk"].forEach(x=>$(x).classList.toggle("hidden", x!==v));
+  $("logoutBtn").classList.toggle("hidden", v!=="viewDesk");
 }
 
-/* ---------- 進入點 ---------- */
-(async function init(){
+(function init(){
   if(urlToken && !auth){ renderTicket(urlToken); show("viewTicket"); return; }
-  if(auth){ enterDesk(); if(urlToken){ enqueue(urlToken); history.replaceState(null,"",location.pathname); } return; }
+  if(auth){ enterDesk(); if(urlToken){ history.replaceState(null,"",location.pathname); handleToken(urlToken); } return; }
   openLogin();
 })();
 
 function renderTicket(t){
-  const qr = qrcode(0,"M"); qr.addData(location.origin + location.pathname + "?t=" + t); qr.make();
-  $("ticketQr").innerHTML = qr.createImgTag(8, 0);
+  const draw = () => { if(!window.qrcode) return setTimeout(draw, 100);
+    const q = qrcode(0,"M"); q.addData(location.origin + location.pathname + "?t=" + t); q.make(); $("ticketQr").innerHTML = q.createImgTag(8,0); };
+  draw();
 }
 $("staffLoginBtn").onclick = openLogin;
 
 async function openLogin(){
   show("viewLogin");
+  $("staff").value = LS.get("ck_staff","");
   try{
     const r = await api({action:"sessions"});
     $("sessionSel").innerHTML = '<option value="">請選擇場次</option>' + (r.sessions||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("");
   }catch(e){ $("loginErr").textContent = "無法連線後台，請確認網路"; }
-  $("staff").value = LS.get("ck_staff","");
 }
 $("loginBtn").onclick = async ()=>{
   const pin=$("pin").value.trim(), staff=$("staff").value.trim(), session=$("sessionSel").value;
   if(!pin||!staff||!session){ $("loginErr").textContent="請完整填寫密碼、姓名並選擇場次"; return; }
-  $("loginBtn").disabled = true; $("loginErr").textContent = "";
+  $("loginBtn").disabled = true; $("loginErr").textContent = "下載名單中…";
   try{
-    const r = await api({action:"verify", pin});
+    const r = await api({action:"roster", pin, session});
     if(!r.ok) throw new Error(r.error);
     auth = {pin, staff, session, sessionTitle:$("sessionSel").selectedOptions[0].textContent};
     LS.set("ck_auth", auth); LS.set("ck_staff", staff);
+    setRoster(r.list);
+    $("loginErr").textContent = "";
     enterDesk();
-    if(urlToken){ enqueue(urlToken); history.replaceState(null,"",location.pathname); }
+    if(urlToken){ history.replaceState(null,"",location.pathname); handleToken(urlToken); }
   }catch(e){ $("loginErr").textContent = e.message || "登入失敗"; }
   $("loginBtn").disabled = false;
 };
-$("logoutBtn").onclick = async ()=>{
-  if(queue.length && !confirm(`尚有 ${queue.length} 筆未寫入，確定登出？（資料會保留在本機，下次登入續傳）`)) return;
-  await stopCam(); auth=null; LS.del("ck_auth"); $("pin").value=""; openLogin();
+$("logoutBtn").onclick = ()=>{
+  if(queue.length && !confirm(`尚有 ${queue.length} 筆未寫入，確定登出？（資料保留在本機，下次登入續傳）`)) return;
+  stopCam(); auth=null; LS.del("ck_auth"); $("pin").value=""; openLogin();
 };
+
+/* ---------- 名單 ---------- */
+function setRoster(list){
+  const pend = {}; queue.forEach(q => (pend[q.t] = pend[q.t] || {})[q.type==="out"?"x":"i"] = q.at.slice(11));
+  roster = list.map(p => ({...p, i: p.i || pend[p.t]?.i || "", x: p.x || pend[p.t]?.x || ""}));
+  indexRoster(); LS.set("ck_roster", roster); updateStats(); if(!$("tabSearch").classList.contains("hidden")) search();
+}
+async function refreshRoster(){
+  if(!auth || flushing || queue.length) return;
+  try{ const r = await api({action:"roster", pin:auth.pin, session:auth.session}); if(r.ok) setRoster(r.list); }catch(e){}
+}
+setInterval(refreshRoster, 60000);   // 每分鐘同步其他報到手機的紀錄
+function updateStats(){
+  $("sTotal").textContent = roster.length;
+  $("sIn").textContent = roster.filter(p=>p.i).length;
+  $("sOut").textContent = roster.filter(p=>p.x).length;
+  $("sQueue").textContent = queue.length;
+}
 
 /* ---------- 報到桌 ---------- */
 function enterDesk(){
   show("viewDesk");
   $("hdrSession").textContent = auth.sessionTitle + "｜" + auth.staff;
-  renderLog(); refreshStats(); startCam(); flush();
+  setMode(LS.get("ck_mode","in"));
+  renderLog(); updateStats(); startCam(); flush();
 }
+function setMode(m){
+  mode = m; LS.set("ck_mode", m);
+  document.body.classList.toggle("out", m==="out");
+  document.querySelectorAll(".mode button").forEach(b=>{ const on=b.dataset.m===m; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
+  $("modeBadge").textContent = TYPE[m];
+  if(!$("tabSearch").classList.contains("hidden")) search();
+}
+document.querySelectorAll(".mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on", x===b));
   const scan = b.dataset.tab==="scan";
   $("tabScan").classList.toggle("hidden", !scan); $("tabSearch").classList.toggle("hidden", scan);
-  if(scan) startCam(); else { stopCam(); $("q").focus(); }
+  if(scan) startCam(); else { stopCam(); $("q").focus(); search(); }
 });
 
-async function refreshStats(){
-  try{
-    const r = await api({action:"stats", pin:auth.pin, session:auth.session});
-    if(r.ok){ $("sTotal").textContent = r.admitted ? `${r.total}／${r.admitted}` : r.total; $("sChecked").textContent = r.checked; }
-  }catch(e){}
-}
-
-/* ---------- 相機連續掃描 ---------- */
-let scanner=null, cams=[], camIdx=0, lastText="", lastAt=0;
+/* ---------- 相機：優先用瀏覽器內建 BarcodeDetector（最快），不支援時才載入備援程式庫 ---------- */
+let stream=null, detector=null, scanning=false, facing=LS.get("ck_facing","environment"), fallback=null, lastText="", lastAt=0;
 async function startCam(){
-  if(scanner || !window.Html5Qrcode) return;
+  if(scanning) return;
+  scanning = true; $("camMsg").classList.remove("hidden"); $("camMsg").textContent="啟動相機中…";
   try{
-    cams = await Html5Qrcode.getCameras();
-    if(!cams.length) throw new Error("找不到相機");
-    const back = cams.findIndex(c=>/back|rear|後|environment/i.test(c.label));
-    camIdx = LS.get("ck_cam", back>=0?back:cams.length-1) % cams.length;
-    scanner = new Html5Qrcode("reader");
-    await scanner.start(cams[camIdx].id, {fps:12, qrbox:(w,h)=>{const s=Math.floor(Math.min(w,h)*0.7);return {width:s,height:s};}}, onScan, ()=>{});
+    if("BarcodeDetector" in window && (await BarcodeDetector.getSupportedFormats()).includes("qr_code")){
+      detector = new BarcodeDetector({formats:["qr_code"]});
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:facing, width:{ideal:1280}, height:{ideal:720}}, audio:false});
+      const v = $("video"); v.srcObject = stream; await v.play();
+      $("camMsg").classList.add("hidden");
+      const loop = async ()=>{
+        if(!scanning || !detector) return;
+        try{ const codes = await detector.detect(v); if(codes[0]) onScan(codes[0].rawValue); }catch(e){}
+        setTimeout(()=>requestAnimationFrame(loop), 80);
+      };
+      loop();
+    }else{
+      await loadScript("https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js");
+      $("video").classList.add("hidden"); document.querySelector(".scanbox .frame").classList.add("hidden");
+      let r = $("reader");
+      if(!r){ r=document.createElement("div"); r.id="reader"; document.querySelector(".scanbox").appendChild(r); }
+      fallback = new Html5Qrcode("reader");
+      await fallback.start({facingMode:facing}, {fps:12, qrbox:(w,h)=>{const s=Math.floor(Math.min(w,h)*0.7);return {width:s,height:s};}}, onScan, ()=>{});
+      $("camMsg").classList.add("hidden");
+    }
   }catch(e){
-    scanner=null;
-    $("reader").innerHTML = `<div style="color:#c7d3e6;padding:40px 16px;text-align:center;font-size:14px">無法開啟相機：${esc(e.message||e)}<br>請確認以 https 開啟並允許相機權限，或改用「查詢報到」。</div>`;
+    scanning=false;
+    $("camMsg").innerHTML = `無法開啟相機：${esc(e.message||e)}<br>請以 https 開啟並允許相機權限，或改用「查詢」。`;
   }
 }
-async function stopCam(){ if(scanner){ try{ await scanner.stop(); scanner.clear(); }catch(e){} scanner=null; } }
-$("camBtn").onclick = async ()=>{ if(cams.length<2) return; await stopCam(); LS.set("ck_cam",(camIdx+1)%cams.length); startCam(); };
+function stopCam(){
+  scanning=false;
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  if(fallback){ fallback.stop().then(()=>fallback.clear()).catch(()=>{}); fallback=null; }
+}
+$("camBtn").onclick = ()=>{ facing = facing==="environment"?"user":"environment"; LS.set("ck_facing",facing); stopCam(); setTimeout(startCam,150); };
+function loadScript(src){ return new Promise((ok,no)=>{ if(window.Html5Qrcode) return ok(); const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>no(new Error("掃描元件載入失敗")); document.head.appendChild(s); }); }
 
 function parseToken(text){
-  try{ const u = new URL(text); const t = u.searchParams.get("t"); if(t) return t; }catch(e){}
-  return /^[0-9a-f]{20}$/.test(text.trim()) ? text.trim() : null;
+  try{ const t = new URL(text).searchParams.get("t"); if(t) return t; }catch(e){}
+  return /^[0-9a-f]{20}$/.test(String(text).trim()) ? String(text).trim() : null;
 }
 function onScan(text){
   const t = Date.now();
-  if(text===lastText && t-lastAt < 3000) return;   // 同一張 3 秒內不重複
+  if(text===lastText && t-lastAt < 2500) return;
   lastText=text; lastAt=t;
   const token = parseToken(text);
-  if(!token){ flash("bad","無法辨識的 QR Code","非本研習班報到碼"); beep(false); return; }
-  enqueue(token);
+  if(!token){ flash("bad","無法辨識","非本研習班 QR Code"); beep(false); return; }
+  handleToken(token);
 }
 
-/* ---------- 佇列：先記錄、再批次寫入 ---------- */
-function enqueue(token){
-  const prev = log.find(x=>x.t===token && (x.state==="ok"||x.state==="dup"));
-  if(prev){ flash("warn", prev.name, "已於 "+prev.at.slice(11)+" 報到過"); beep(false); return; }
-  if(queue.some(q=>q.t===token)){ flash("warn","已掃描","等待寫入中"); return; }
+/* ---------- 簽到／簽退：名單內立即顯示結果，背景批次寫入 ---------- */
+function handleToken(token, forceType){
+  const type = forceType || mode, k = type==="out" ? "x" : "i";
+  const p = rmap[token];
+  if(queue.some(q=>q.t===token && q.type===type)){ flash("warn", p?p.n:"已掃描", "等待寫入中"); return; }
+  if(p && p[k]){ flash("warn", p.n, `今日已於 ${p[k].slice(0,5)} ${TYPE[type]}`); beep(false); return; }
   const at = now();
-  queue.push({t:token, at}); LS.set("ck_queue", queue);
-  log.unshift({t:token, at, state:"wait", name:"已掃描", org:"等待寫入…"}); saveLog();
-  flash("ok","✓ 已掃描","寫入中…"); beep(true);
-  updateQueueUi();
-  clearTimeout(flushTimer); flushTimer = setTimeout(flush, 1200);
+  queue.push({t:token, at, type}); LS.set("ck_queue", queue);
+  if(p){
+    p[k] = at.slice(11); LS.set("ck_roster", roster);
+    flash("ok", p.n, `${p.o}｜${TYPE[type]}成功 ${at.slice(11,16)}` + (type==="out" && !p.i ? "（今日未簽到）" : ""));
+  }else{
+    flash("warn", "已掃描", "名單外，寫入時確認…");
+  }
+  log.unshift({t:token, at, type, state:"wait", n:p?p.n:"確認中", o:p?p.o:""}); saveLog();
+  beep(true); updateStats(); updateSync();
+  clearTimeout(flushTimer); flushTimer = setTimeout(flush, 800);
 }
+
 let flushTimer=null, flushing=false;
 async function flush(){
-  if(flushing || !queue.length || !auth) { updateQueueUi(); return; }
-  flushing = true; updateQueueUi();
-  const batch = queue.slice(0, 50);
+  if(flushing || !queue.length || !auth){ updateSync(); return; }
+  flushing = true; updateSync();
+  const batch = queue.slice(0, 80);
   try{
     const r = await api({action:"checkinBatch", pin:auth.pin, staff:auth.staff, session:auth.session, items:batch});
     if(!r.ok) throw new Error(r.error);
+    let notInRoster = false;
     r.results.forEach(res=>{
-      const e = log.find(x=>x.t===res.t && x.state==="wait");
-      const i = res.info||{};
+      const e = log.find(x=>x.t===res.t && x.type===res.type && x.state==="wait");
+      const p = rmap[res.t], i = res.info||{}, k = res.type==="out"?"x":"i";
+      if(!p) notInRoster = true;
+      if(p) p[k] = res.ok ? (res.at || p[k]) : "";
       if(e){
-        e.name = i.name || "查無資料"; e.org = i.org || "";
-        if(res.ok && !res.already){ e.state="ok"; e.msg="報到成功"; }
-        else if(res.ok && res.already){ e.state="dup"; e.msg="重複報到（"+(i.checkedAt||"").slice(11)+"）"; }
+        e.n = i.n || e.n; e.o = i.o || e.o;
+        if(res.ok && !res.already){ e.state="ok"; e.msg=TYPE[res.type]+"成功"+(res.warn?"（"+res.warn+"）":""); }
+        else if(res.ok){ e.state="dup"; e.msg="已於 "+String(res.at).slice(0,5)+" "+TYPE[res.type]; }
         else { e.state="bad"; e.msg=res.error; }
-      }
-      // 最新一筆給大字提示
-      if(res.t===batch[batch.length-1].t){
-        if(res.ok && !res.already) flash("ok", i.name, (i.org||"")+"｜報到成功");
-        else if(res.ok) flash("warn", i.name, "已於 "+(i.checkedAt||"").slice(11)+" 報到過");
-        else { flash("bad", i.name||"報到失敗", res.error); beep(false); }
+        if(!p){
+          if(res.ok && !res.already) flash("ok", i.n, (i.o||"")+"｜"+TYPE[res.type]+"成功");
+          else if(res.ok) flash("warn", i.n, e.msg);
+          else { flash("bad", i.n||"無法"+TYPE[res.type], res.error); beep(false); }
+        }else if(!res.ok){ flash("bad", p.n, res.error); beep(false); }
       }
     });
-    queue = queue.filter(q=>!batch.some(b=>b.t===q.t)); LS.set("ck_queue", queue);
-    saveLog(); refreshStats();
-    $("syncPill").className="pill";
+    const sent = new Set(batch.map(b=>b.t+"|"+b.type));
+    queue = queue.filter(q=>!sent.has(q.t+"|"+q.type)); LS.set("ck_queue", queue);
+    LS.set("ck_roster", roster); saveLog(); updateStats();
+    $("syncPill").classList.remove("off");
+    if(notInRoster) setTimeout(refreshRoster, 500);
   }catch(e){
-    $("syncPill").className="pill off"; $("syncPill").textContent="離線，稍後重試";
-    if(/密碼/.test(e.message||"")) { alert(e.message); }
+    $("syncPill").className="pill off"; $("syncPill").textContent="離線，稍後自動重試";
+    if(/密碼/.test(e.message||"")) alert(e.message);
   }
-  flushing=false; updateQueueUi();
-  if(queue.length){ clearTimeout(flushTimer); flushTimer=setTimeout(flush, 5000); }
+  flushing=false; updateSync();
+  if(queue.length){ clearTimeout(flushTimer); flushTimer=setTimeout(flush, 4000); }
 }
 $("flushBtn").onclick = flush;
 setInterval(()=>{ if(queue.length) flush(); }, 10000);
 window.addEventListener("online", flush);
-
-function updateQueueUi(){
+function updateSync(){
   $("sQueue").textContent = queue.length;
   const p=$("syncPill");
   if(p.classList.contains("off") && queue.length) return;
@@ -343,54 +419,51 @@ function updateQueueUi(){
   p.textContent = flushing ? "寫入中…" : queue.length ? `${queue.length} 筆待寫入` : "已同步";
 }
 
-/* ---------- 查詢報到 ---------- */
-let qTimer=null;
-$("q").addEventListener("input", ()=>{ clearTimeout(qTimer); qTimer=setTimeout(search, 350); });
-async function search(){
-  const q=$("q").value.trim();
-  if(!q){ $("searchList").innerHTML=""; return; }
-  $("searchList").innerHTML='<li class="empty">查詢中…</li>';
-  try{
-    const r = await api({action:"lookup", pin:auth.pin, session:auth.session, q});
-    if(!r.ok) throw new Error(r.error);
-    if(!r.list.length){ $("searchList").innerHTML='<li class="empty">本場次查無符合資料</li>'; return; }
-    $("searchList").innerHTML = r.list.map(x=>`<li>
-      <div class="who"><b>${esc(x.name)}</b>　<span style="font-size:13px;color:var(--muted)">${esc(x.regNo)}</span><div>${esc(x.org)}｜${esc(x.status||"")}</div></div>
-      ${x.checkedAt ? `<span class="badge b-dup">已報到 ${esc(String(x.checkedAt).slice(11,16))}</span>`
-                    : `<button class="btn btn-pri btn-sm" data-t="${esc(x.token)}">報到</button>`}
-    </li>`).join("");
-    $("searchList").querySelectorAll("button[data-t]").forEach(b=>b.onclick=async()=>{
-      b.disabled=true; b.textContent="寫入中…";
-      enqueue(b.dataset.t); await flush();
-      const e = log.find(x=>x.t===b.dataset.t);
-      b.outerHTML = e && e.state!=="wait" ? `<span class="badge ${e.state==="ok"?"b-ok":e.state==="dup"?"b-dup":"b-bad"}">${esc(e.msg)}</span>` : '<span class="badge b-wait">待寫入</span>';
-    });
-  }catch(e){ $("searchList").innerHTML=`<li class="empty" style="color:var(--red)">${esc(e.message||"查詢失敗")}</li>`; }
+/* ---------- 查詢：手機端即時比對姓名或單位任一字 ---------- */
+$("q").addEventListener("input", search);
+function hl(s, q){ s=String(s||""); const i=q?s.indexOf(q):-1; return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(q)+"</mark>"+esc(s.slice(i+q.length)); }
+function search(){
+  const q = $("q").value.trim();
+  if(!q){ $("searchList").innerHTML = '<li class="empty">輸入任一字即可搜尋本場次名單（共 '+roster.length+' 人）</li>'; return; }
+  const k = mode==="out" ? "x" : "i";
+  const L = roster.filter(p => String(p.n).includes(q) || String(p.o).includes(q)).slice(0, 60);
+  if(!L.length){ $("searchList").innerHTML='<li class="empty">本場次查無符合資料</li>'; return; }
+  $("searchList").innerHTML = L.map(p=>`<li>
+    <div class="who"><b>${hl(p.n,q)}</b><div>${hl(p.o,q)}｜${esc(p.r)}</div></div>
+    <div class="tags">
+      ${p.i?`<span class="badge b-in">到 ${esc(p.i.slice(0,5))}</span>`:""}
+      ${p.x?`<span class="badge b-out">退 ${esc(p.x.slice(0,5))}</span>`:""}
+      ${p[k]?"":`<button class="btn btn-mode btn-sm" data-t="${esc(p.t)}">${TYPE[mode]}</button>`}
+    </div></li>`).join("");
 }
+$("searchList").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-t]"); if(!b) return;
+  handleToken(b.dataset.t); search();
+});
 
 /* ---------- UI 工具 ---------- */
 function saveLog(){ log = log.slice(0,300); LS.set("ck_log", log); renderLog(); }
 function renderLog(){
-  const L = log.filter(x=>x.state).slice(0,50);
+  const L = log.slice(0,40);
   $("logList").innerHTML = L.length ? L.map(x=>`<li>
-    <div class="who"><b>${esc(x.name)}</b><div>${esc(x.org)}${x.msg?"｜"+esc(x.msg):""}</div></div>
-    <span class="badge ${{ok:"b-ok",wait:"b-wait",dup:"b-dup",bad:"b-bad"}[x.state]}">${esc(x.at.slice(11))}</span></li>`).join("")
+    <div class="who"><b>${esc(x.n)}</b><div>${esc(x.o)}${x.msg?"｜"+esc(x.msg):""}</div></div>
+    <span class="badge ${x.state==="wait"?"b-wait":x.state==="bad"?"b-bad":x.state==="dup"?"b-dup":x.type==="out"?"b-out":"b-in"}">${TYPE[x.type]||""} ${esc(x.at.slice(11,16))}</span></li>`).join("")
     : '<li class="empty">尚無紀錄</li>';
 }
 let flashTimer=null;
 function flash(kind, title, sub){
   const f=$("flash"); f.className="flash show "+kind;
   f.innerHTML=`<div class="n">${esc(title)}</div><div>${esc(sub||"")}</div>`;
-  clearTimeout(flashTimer); flashTimer=setTimeout(()=>f.classList.remove("show"), 4000);
+  clearTimeout(flashTimer); flashTimer=setTimeout(()=>f.classList.remove("show"), 3500);
 }
 let actx=null;
 function beep(ok){
   try{
     actx = actx || new (window.AudioContext||window.webkitAudioContext)();
     const o=actx.createOscillator(), g=actx.createGain();
-    o.frequency.value = ok ? 1046 : 220; g.gain.value=.08; o.connect(g); g.connect(actx.destination);
+    o.frequency.value = ok ? (mode==="out"?784:1046) : 220; g.gain.value=.08; o.connect(g); g.connect(actx.destination);
     o.start(); o.stop(actx.currentTime + (ok?.12:.35));
-    if(navigator.vibrate) navigator.vibrate(ok?60:[80,60,80]);
+    if(navigator.vibrate) navigator.vibrate(ok?50:[80,60,80]);
   }catch(e){}
 }
 </script>

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>116年度檔案立案編目與清理鑑定研習班｜線上報名</title>
 <meta name="description" content="國家發展委員會檔案管理局 116 年度檔案立案編目與清理鑑定研習班報名網頁。B 級、C 級共 8 梯次，含實體與視訊課程。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#16325c">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <style>
 :root{
@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--navy-2)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -100,18 +100,28 @@ h2{font-size:clamp(24px,3vw,32px);color:var(--navy);margin:4px 0 0;line-height:1
 .s-card h4{margin:0;font-size:17px;color:var(--navy);line-height:1.4}
 .s-card .row{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
 .s-card .row svg{flex:none;margin-top:5px}
-.s-card .cap{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;display:flex;justify-content:space-between}
-.s-card .cap b{color:var(--navy)}
 
 /* 地點 */
-.venues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:1000px){.venues{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.venues{grid-template-columns:1fr}}
-.venue{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.venue .ico{width:40px;height:40px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:12px}
-.venue h4{margin:0 0 4px;color:var(--navy);font-size:17px}
-.venue p{margin:0;font-size:14.5px;color:var(--muted)}
-.venue .which{margin-top:10px;font-size:13px;color:var(--teal);font-weight:700}
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.vtabs button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--navy);padding:9px 18px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.vtabs button small{font-weight:500;color:var(--muted);font-size:12.5px}
+.vtabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.vtabs button[aria-selected=true] small{color:#c7d3e6}
+.vpanel{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:820px){.vpanel{grid-template-columns:1fr}}
+.vinfo{padding:28px}
+.vinfo h3{margin:0 0 4px;color:var(--navy);font-size:21px}
+.vinfo .which{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:2px 10px;border-radius:99px;margin-bottom:14px}
+.vblock{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.vblock h5{margin:0 0 2px;font-size:14.5px;color:var(--navy)}
+.vblock p,.vblock li{margin:0;font-size:14.5px;color:var(--muted)}
+.vblock ul{margin:0;padding-left:1.1em}
+.vblock .i{width:28px;height:28px;border-radius:8px;background:var(--amber-soft);display:grid;place-items:center}
+.vmap{min-height:340px;background:var(--paper-2);position:relative}
+.vmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmap .tba{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px;font-size:15px}
+.vmap .tba b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.vlink{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-weight:700;font-size:14.5px;color:var(--navy-2)}
 
 /* 須知 */
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:n}
@@ -243,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <nav class="nav" aria-label="主選單">
       <a href="#tracks">班別介紹</a>
       <a href="#sessions">梯次時程</a>
-      <a href="#venues">上課地點</a>
+      <a href="#venues">交通資訊</a>
       <a href="#notice">報名須知</a>
       <a href="#faq">常見問題</a>
     </nav>
@@ -263,11 +273,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-primary" href="#register">立即報名
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#sessions">查看梯次</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>8</b><span>梯次（實體 7・視訊 1）</span></div>
-        <div class="stat"><b>1,080</b><span>預估培訓名額</span></div>
-        <div class="stat"><b>4</b><span>上課地點</span></div>
       </div>
     </div>
     <!-- 甲案：卷宗、標籤、書冊與檔案架 -->
@@ -329,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="tracks">
       <article class="track">
         <h3>B 級研習班｜基礎知能</h3>
-        <div class="meta"><span class="chip">2 天・12 小時</span><span class="chip">實體 3 梯・每梯 100 人</span><span class="chip">視訊 1 梯・300 人</span></div>
+        <div class="meta"><span class="chip">2 天・12 小時</span><span class="chip">實體 3 梯</span><span class="chip">視訊 1 梯</span></div>
         <p>以共同課表建立檔案立案編目、清理鑑定及政治檔案議題的基礎知能，由檔案管理局講師授課。</p>
         <div class="days">
           <div class="day"><b>第 1 天</b><span>上午｜檔案立案及實務（3 小時）<br>下午｜檔案編目及實務（3 小時）</span></div>
@@ -338,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </article>
       <article class="track c">
         <h3>C 級研習班｜實作與個案研討</h3>
-        <div class="meta"><span class="chip">3 天・17 小時課程 + 1 小時館內導覽</span><span class="chip">分 2 組・每梯 120 人</span></div>
+        <div class="meta"><span class="chip">3 天・17 小時課程 + 1 小時館內導覽</span><span class="chip">立案編目組、清理鑑定組各 2 梯</span></div>
         <p>按組提供實作、個案研討與館內導覽，協助學員將研習內容應用於機關檔案管理工作。</p>
         <div class="days">
           <div class="day"><b>立案編目組</b><span>專題研討、編排與描述、分類與保存年限區分表、實作、點收等評鑑作業、種子教師分享</span></div>
@@ -364,10 +369,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="venues">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="sec-tag">VENUES</div><h2>上課地點</h2></div>
-      <p class="sec-note">除線上、臺中、高雄場次外，其餘梯次均於檔案管理局辦理。各場地圖、平面圖及交通指引於錄取通知中提供。</p>
+      <div><div class="sec-tag">VENUES &amp; ACCESS</div><h2>上課地點與交通資訊</h2></div>
+      <p class="sec-note">除線上、臺中、高雄場次外，其餘梯次均於檔案管理局辦理。交通方式可能異動，出發前請以錄取通知及主辦單位公告為準。</p>
     </div>
-    <div class="venues" id="venueCards"></div>
+    <div class="vtabs" role="tablist" id="venueTabs"></div>
+    <div class="vpanel" id="venuePanel" role="tabpanel"></div>
   </div>
 </section>
 
@@ -380,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="notes">
       <div class="note"><h4>報名與錄取</h4><p>依各梯報名期間受理，截止後 3 日內彙整名冊送檔案管理局審核，核定後 3 日內以 Email 寄發錄取及注意事項。</p></div>
       <div class="note"><h4>學習時數／教育學分</h4><p>需申請學習時數或教育學分者，請於表單開啟「申請學分」並完整填寫身分證字號等資料，以利課後登錄。</p></div>
-      <div class="note"><h4>課前準備</h4><p>講義於活動前一週開放下載；實體場次提供午餐（請於表單勾選葷素）；視訊場次請事先測試網路及設備。</p></div>
+      <div class="note"><h4>課前準備與簽到退</h4><p>講義於活動前一週開放下載；實體場次每日以報名確認信中的 QR Code 簽到、簽退，並提供午餐；視訊場次請事先測試網路及設備。</p></div>
     </div>
   </div>
 </section>
@@ -523,11 +529,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="done" id="done" tabindex="-1">
         <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
         <h3>報名資料已送出</h3>
-        <p id="mailNote">感謝您的報名！報名確認信已寄至您的 Email（若未收到，請檢查垃圾郵件匣）。</p>
+        <p id="mailNote">感謝您的報名！報名確認信將於數分鐘內寄至您的 Email（若未收到，請檢查垃圾郵件匣）。</p>
         <p>本畫面為<b>報名確認</b>，錄取結果將於報名截止後經檔案管理局核定再另行通知。</p>
         <div class="ticket" id="ticket"></div>
         <p style="font-weight:700;color:var(--navy);margin-top:8px">您的報到 QR Code</p>
-        <p style="font-size:14px">確認信中也附有相同 QR Code；實體課程當天請出示給工作人員掃描報到。建議截圖保存。</p>
+        <p style="font-size:14px">確認信中也附有相同 QR Code；實體課程每日請出示給工作人員掃描簽到、簽退。建議截圖保存。</p>
         <div class="qr-list" id="qrList"></div>
         <div><button class="btn btn-ghost" id="againBtn" type="button">再報名一位</button></div>
       </div>
@@ -573,22 +579,31 @@ const GAS_URL = "";
 
 // 地點：除線上、高雄、台中，其他場都在檔管局
 const VENUES = {
-  archives:{name:"檔案管理局",  addr:"新北市新莊區中平路 439 號南棟（1 樓檔案教室）【地址請與局方確認】", note:"C 級全部梯次、B 級本局場", icon:"building"},
-  taichung:{name:"臺中場",     addr:"臺中市政府合辦場地【確切地點待公告】", note:"B 級實體", icon:"pin"},
-  kaohsiung:{name:"高雄場",    addr:"高雄市政府合辦場地【確切地點待公告】", note:"B 級實體", icon:"pin"},
-  online:{name:"線上視訊",      addr:"視訊平台連結於錄取通知中提供", note:"B 級視訊", icon:"screen"}
+  archives:{name:"檔案管理局", area:"國家檔案館・新北市林口區", note:"C 級全部梯次、B 級檔管局場", icon:"building",
+    addr:"新北市林口區文化一路旁「國家檔案館」【完整門牌及上課教室位置請與局方確認】",
+    transit:["機場捷運 A9 林口站 → 林口轉運站轉乘國家檔案館免費接駁車（依館方公告時刻）",
+             "機場捷運 A9 林口站 → 轉乘公車 898，於「國家檔案館」站下車"],
+    car:"導航輸入「國家檔案館」；停車資訊【請與局方確認】",
+    mapQ:"國家檔案館 新北市林口區"},
+  taichung:{name:"臺中場", area:"臺中市政府合辦", note:"B 級實體", icon:"pin",
+    addr:"臺中市政府合辦場地【確切地點待公告】", transit:["場地確定後公告"], car:"場地確定後公告", mapQ:""},
+  kaohsiung:{name:"高雄場", area:"高雄市政府合辦", note:"B 級實體", icon:"pin",
+    addr:"高雄市政府合辦場地【確切地點待公告】", transit:["場地確定後公告"], car:"場地確定後公告", mapQ:""},
+  online:{name:"線上視訊", area:"視訊平台", note:"B 級視訊", icon:"screen",
+    addr:"課程連結於錄取通知及課前提醒信中提供",
+    device:["可穩定上網的電腦（建議使用最新版 Chrome 或 Edge）","喇叭或耳機；如需提問請備妥麥克風","課前依通知完成連線測試"]}
 };
 
 // 梯次：日期確定後把 when 改成實際日期即可，例如 "116/03/10（三）–03/12（五）"
 const SESSIONS = [
-  {id:"C-A1", level:"C", title:"C 級｜立案編目組 第 1 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
-  {id:"C-A2", level:"C", title:"C 級｜立案編目組 第 2 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
-  {id:"C-D1", level:"C", title:"C 級｜清理鑑定組 第 1 梯", when:"116 年 4 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
-  {id:"C-D2", level:"C", title:"C 級｜清理鑑定組 第 2 梯", when:"116 年 5 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
-  {id:"B-TC", level:"B", title:"B 級｜實體 臺中場",        when:"116 年 7 月（日期待公告）", days:"2 天・12 小時", venue:"taichung", cap:100},
-  {id:"B-KH", level:"B", title:"B 級｜實體 高雄場",        when:"116 年 8 月（日期待公告）", days:"2 天・12 小時", venue:"kaohsiung", cap:100},
-  {id:"B-AR", level:"B", title:"B 級｜實體 檔管局場",      when:"116 年 10 月（日期待公告）", days:"2 天・12 小時", venue:"archives", cap:100},
-  {id:"B-OL", level:"B", title:"B 級｜視訊課程",           when:"116 年 11 月（日期待公告）", days:"2 天・12 小時", venue:"online", cap:300}
+  {id:"C-A1", level:"C", title:"C 級｜立案編目組 第 1 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives"},
+  {id:"C-A2", level:"C", title:"C 級｜立案編目組 第 2 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives"},
+  {id:"C-D1", level:"C", title:"C 級｜清理鑑定組 第 1 梯", when:"116 年 4 月（日期待公告）", days:"3 天・18 小時", venue:"archives"},
+  {id:"C-D2", level:"C", title:"C 級｜清理鑑定組 第 2 梯", when:"116 年 5 月（日期待公告）", days:"3 天・18 小時", venue:"archives"},
+  {id:"B-TC", level:"B", title:"B 級｜實體 臺中場",        when:"116 年 7 月（日期待公告）", days:"2 天・12 小時", venue:"taichung"},
+  {id:"B-KH", level:"B", title:"B 級｜實體 高雄場",        when:"116 年 8 月（日期待公告）", days:"2 天・12 小時", venue:"kaohsiung"},
+  {id:"B-AR", level:"B", title:"B 級｜實體 檔管局場",      when:"116 年 10 月（日期待公告）", days:"2 天・12 小時", venue:"archives"},
+  {id:"B-OL", level:"B", title:"B 級｜視訊課程",           when:"116 年 11 月（日期待公告）", days:"2 天・12 小時", venue:"online"}
 ];
 /* ========================================================== */
 
@@ -613,14 +628,36 @@ document.getElementById("sessionCards").innerHTML = SESSIONS.map((s,i)=>{
     <div class="row">${ICONS.cal}<span>${esc(s.when)}</span></div>
     <div class="row">${ICONS.clock}<span>${esc(s.days)}</span></div>
     <div class="row">${ICONS.pin}<span>${esc(v.name)}</span></div>
-    <div class="cap"><span>名額</span><b>${s.cap} 人</b></div>
   </div>`;
 }).join("");
 
-// 地點卡
-document.getElementById("venueCards").innerHTML = Object.values(VENUES).map(v=>`
-  <div class="venue"><div class="ico">${v.icon==="building"?ICONS.building:v.icon==="screen"?ICONS.screen:ICONS.bigpin}</div>
-  <h4>${esc(v.name)}</h4><p>${esc(v.addr)}</p><div class="which">${esc(v.note)}</div></div>`).join("");
+// 上課地點與交通資訊
+const VI = {
+  pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4f0c" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  train:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4f0c" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></svg>',
+  car:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4f0c" stroke-width="2"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>',
+  pc:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4f0c" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+};
+const vKeys = Object.keys(VENUES);
+document.getElementById("venueTabs").innerHTML = vKeys.map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-v="${k}">${esc(VENUES[k].name)}<small>${esc(VENUES[k].note)}</small></button>`).join("");
+function showVenue(k){
+  const v = VENUES[k];
+  document.querySelectorAll("#venueTabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.v===k));
+  const blk = (ic,t,body)=>`<div class="vblock"><span class="i">${ic}</span><div><h5>${t}</h5>${body}</div></div>`;
+  const list = a => `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  let info = `<h3>${esc(v.name)}</h3><span class="which">${esc(v.area)}</span>`;
+  info += blk(VI.pin, k==="online"?"上課方式":"地址", `<p>${esc(v.addr)}</p>`);
+  if(v.device) info += blk(VI.pc,"設備需求",list(v.device));
+  if(v.transit) info += blk(VI.train,"大眾運輸",list(v.transit));
+  if(v.car) info += blk(VI.car,"自行開車",`<p>${esc(v.car)}</p>`);
+  if(v.mapQ) info += `<a class="vlink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapQ)}">在 Google 地圖開啟路線 ↗</a>`;
+  const map = v.mapQ
+    ? `<iframe title="${esc(v.name)}地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(v.mapQ)}&output=embed"></iframe>`
+    : `<div class="tba"><div><b>${k==="online"?"線上參與，無需到場":"地點確定後公告"}</b>${k==="online"?"連結將以 Email 寄送":"將同步更新於本頁及錄取通知"}</div></div>`;
+  document.getElementById("venuePanel").innerHTML = `<div class="vinfo">${info}</div><div class="vmap">${map}</div>`;
+}
+document.getElementById("venueTabs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) showVenue(b.dataset.v); });
+showVenue(vKeys[0]);
 
 // 課別選擇
 document.getElementById("sessionPick").innerHTML = SESSIONS.map(s=>{
@@ -756,7 +793,6 @@ function showDone(p, r){
      ${p.credit==="是"?`<div><b>申請學分：</b>${esc(p.creditType)}（${esc(maskId(p.idNo))}）</div>`:""}
      ${r.skipped && r.skipped.length?`<div style="color:#b4412f"><b>已報名過、本次略過：</b>${r.skipped.map(esc).join("、")}</div>`:""}`;
   if(r.demo) document.getElementById("mailNote").innerHTML = "示範模式：未實際寄出確認信。串接 Google Sheet 後，系統會自動寄出含 QR Code 的確認信。";
-  else if(r.mailed===false) document.getElementById("mailNote").textContent = "報名已完成，但確認信寄送失敗，報名窗口將再與您聯繫；請先截圖保存本頁。";
   document.getElementById("qrList").innerHTML = (r.tickets||[]).map(t=>{
     let img = "";
     if(t.venue==="線上視訊") img = '<div class="online">線上課程<br>連結另行通知</div>';
