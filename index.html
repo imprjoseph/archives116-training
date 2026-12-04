@@ -434,21 +434,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <div class="err">請填寫服務單位</div>
             </div>
             <div data-field="title">
-              <label class="f" for="title">職級<span class="req">*</span></label>
+              <label class="f" for="title">職稱<span class="req">*</span></label>
               <select id="title" name="title" required>
                 <option value="">請選擇</option>
-                <option>簡任（10 職等以上）</option>
-                <option>薦任（6–9 職等）</option>
-                <option>委任（1–5 職等）</option>
-                <option>約聘僱人員</option>
-                <option>教師</option>
-                <option>其他</option>
+                <option>主任／處長</option>
+                <option>副主任／副處長</option>
+                <option>專門委員</option>
+                <option>科長</option>
+                <option>秘書</option>
+                <option>視察</option>
+                <option>專員</option>
+                <option>技正</option>
+                <option>組員</option>
+                <option>科員</option>
+                <option>技士</option>
+                <option>技佐</option>
+                <option>辦事員</option>
+                <option>書記</option>
+                <option>約聘人員</option>
+                <option>約僱人員</option>
+                <option value="其他">其他（請填寫）</option>
               </select>
-              <div class="err">請選擇職級</div>
-            </div>
-            <div class="full" data-field="jobTitle">
-              <label class="f" for="jobTitle">職稱<span class="opt">選填</span></label>
-              <input type="text" id="jobTitle" name="jobTitle" placeholder="例：科員、專員、檔案管理員">
+              <input type="text" id="titleOther" name="titleOther" maxlength="20" placeholder="請填寫職稱，例：檔案管理員" style="margin-top:8px;display:none">
+              <div class="err">請選擇或填寫職稱</div>
             </div>
             <div class="full" data-field="meal" id="mealRow">
               <label class="f">午餐需求<span class="req">*</span><span class="opt">實體場次適用</span></label>
@@ -502,7 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <ol>
               <li><b>蒐集機關及執行單位：</b>國家發展委員會檔案管理局（以下稱檔案管理局）；受託執行報名作業之廠商【執行廠商名稱】。</li>
               <li><b>蒐集目的：</b>辦理「116 年度檔案立案編目與清理鑑定研習班」之報名、錄取審核、課務聯繫、通知、餐飲安排、保險、出席紀錄、研習證明及學習時數／教育學分登錄（法定特定目的代號：109 教育或訓練行政、002 人事管理）。</li>
-              <li><b>個人資料類別：</b>姓名、聯絡電話、Email、服務單位、職級、職稱、飲食需求；申請學分者另含身分證字號（C001 辨識個人者、C003 政府資料中之辨識者、C061 現行之受僱情形）。</li>
+              <li><b>個人資料類別：</b>姓名、聯絡電話、Email、服務單位、職稱、飲食需求；申請學分者另含身分證字號（C001 辨識個人者、C003 政府資料中之辨識者、C061 現行之受僱情形）。</li>
               <li><b>利用期間：</b>自蒐集日起至本研習班履約完成並依檔案管理局指示移交後，即予刪除或銷毀，最遲不逾契約約定期限。</li>
               <li><b>利用地區：</b>中華民國境內。</li>
               <li><b>利用對象及方式：</b>僅供檔案管理局及受託執行廠商於上述目的範圍內，以電子或紙本方式利用；申請學分者之資料將提供至時數登錄所需之主管機關系統。公開錄取名單僅揭露經檔案管理局確認之欄位，不揭露聯絡資料。</li>
@@ -671,6 +679,11 @@ const creditBox = document.getElementById("creditBox");
 const creditCb = document.getElementById("credit");
 const mealRow = document.getElementById("mealRow");
 
+form.title.addEventListener("change", ()=>{
+  const other = form.title.value==="其他";
+  form.titleOther.style.display = other ? "" : "none";
+  if(other) form.titleOther.focus();
+});
 creditCb.addEventListener("change", ()=>{
   creditBox.classList.toggle("on", creditCb.checked);
   if(creditCb.checked) document.getElementById("idNo").focus();
@@ -711,7 +724,7 @@ const rules = {
   phone: ()=> /^[0-9()+\-#\s]{8,20}$/.test(form.phone.value.trim()) && form.phone.value.replace(/\D/g,"").length>=8,
   email: ()=> /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()),
   org:   ()=> form.org.value.trim().length>=2,
-  title: ()=> !!form.title.value,
+  title: ()=> !!form.title.value && (form.title.value!=="其他" || form.titleOther.value.trim().length>=2),
   idNo:  ()=> !creditCb.checked || checkTwId(form.idNo.value.trim()),
   creditType: ()=> !creditCb.checked || !!form.creditType.value,
   agree: ()=> form.agree.checked
@@ -748,8 +761,7 @@ form.addEventListener("submit", async e=>{
     phone: form.phone.value.trim(),
     email: form.email.value.trim(),
     org: form.org.value.trim(),
-    title: form.title.value,
-    jobTitle: form.jobTitle.value.trim(),
+    title: form.title.value==="其他" ? form.titleOther.value.trim() : form.title.value,
     meal: mealRow.style.display==="none" ? "（線上場次）" : form.meal.value,
     credit: creditCb.checked ? "是" : "否",
     idNo: creditCb.checked ? form.idNo.value.trim().toUpperCase() : "",
@@ -804,7 +816,7 @@ function showDone(p, r){
   d.scrollIntoView({behavior:"smooth", block:"center"});
 }
 document.getElementById("againBtn").addEventListener("click", ()=>{
-  form.reset(); creditBox.classList.remove("on"); syncMeal();
+  form.reset(); creditBox.classList.remove("on"); form.titleOther.style.display="none"; syncMeal();
   form.querySelectorAll(".invalid").forEach(x=>x.classList.remove("invalid"));
   document.getElementById("done").classList.remove("show");
   form.style.display = "";
