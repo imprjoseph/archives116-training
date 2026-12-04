@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>116年度檔案立案編目與清理鑑定研習班｜線上報名</title>
+<meta name="description" content="國家發展委員會檔案管理局 116 年度檔案立案編目與清理鑑定研習班報名網頁。B 級、C 級共 8 梯次，含實體與視訊課程。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<style>
+:root{
+  --paper:#f7f3ea;      /* 米白底 */
+  --paper-2:#efe8d8;
+  --card:#fffdf8;
+  --navy:#16325c;       /* 深藍標題 */
+  --navy-2:#24477d;
+  --teal:#1f8a83;       /* 青綠圖像 */
+  --teal-soft:#d9efec;
+  --amber:#e8a23a;      /* 黃橙標籤 */
+  --amber-soft:#fbecd2;
+  --ink:#1f2633;
+  --muted:#5d6676;
+  --line:#ddd4c2;
+  --danger:#b4412f;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(22,50,92,.06),0 8px 24px rgba(22,50,92,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ── Header ── */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(247,243,234,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:15px}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+.nav{display:flex;gap:22px;font-size:14.5px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--navy)}
+@media(max-width:820px){.nav{display:none}}
+
+/* ── Hero (甲案：左右分欄) ── */
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--line);background:
+  linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(22,50,92,.04) 0) 0 0/48px 48px,var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1;max-width:420px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy);background:var(--amber-soft);border:1px solid #f0d3a2;padding:4px 12px;border-radius:999px;letter-spacing:.04em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.22;color:var(--navy);margin:18px 0 16px;font-weight:900;letter-spacing:.01em}
+h1 small{display:block;font-size:.5em;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+.lead{font-size:17.5px;color:var(--muted);max-width:36em;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:13px 26px;font-size:16px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(22,50,92,.25)}
+.btn-primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-ghost:hover{background:#fff}
+.stats{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--muted)}
+.hero-art svg{width:100%;height:auto;display:block}
+
+/* ── Sections ── */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sec-tag{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.12em}
+h2{font-size:clamp(24px,3vw,32px);color:var(--navy);margin:4px 0 0;line-height:1.3}
+.sec-note{color:var(--muted);font-size:15px;max-width:34em;margin:0}
+
+/* 班別介紹 */
+.tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:820px){.tracks{grid-template-columns:1fr}}
+.track{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.track::before{content:"";position:absolute;top:0;left:28px;width:56px;height:6px;border-radius:0 0 6px 6px;background:var(--amber)}
+.track.c::before{background:var(--teal)}
+.track h3{margin:6px 0 4px;color:var(--navy);font-size:21px}
+.track .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper-2);color:var(--navy);font-weight:500}
+.track p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.track ul{margin:0;padding-left:1.2em;font-size:15px}
+.track li{margin:2px 0}
+.days{display:grid;gap:8px;margin-top:6px}
+.day{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:14.5px;padding:8px 0;border-top:1px dashed var(--line)}
+.day b{color:var(--teal)}
+
+/* 梯次表 */
+.sessions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.sessions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.sessions{grid-template-columns:1fr}}
+.s-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.s-card .tab{position:absolute;top:-1px;right:18px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px;color:#fff;background:var(--teal)}
+.s-card .tab.online{background:var(--navy-2)}
+.s-card .tab.region{background:var(--amber);color:#3d2a07}
+.s-card .no{font-size:12.5px;color:var(--muted);font-weight:500}
+.s-card h4{margin:0;font-size:17px;color:var(--navy);line-height:1.4}
+.s-card .row{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.s-card .row svg{flex:none;margin-top:5px}
+.s-card .cap{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;display:flex;justify-content:space-between}
+.s-card .cap b{color:var(--navy)}
+
+/* 地點 */
+.venues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.venues{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.venues{grid-template-columns:1fr}}
+.venue{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.venue .ico{width:40px;height:40px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:12px}
+.venue h4{margin:0 0 4px;color:var(--navy);font-size:17px}
+.venue p{margin:0;font-size:14.5px;color:var(--muted)}
+.venue .which{margin-top:10px;font-size:13px;color:var(--teal);font-weight:700}
+
+/* 須知 */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:n}
+@media(max-width:820px){.notes{grid-template-columns:1fr}}
+.note{border-left:3px solid var(--amber);padding:4px 0 4px 18px}
+.note h4{margin:0 0 6px;color:var(--navy);font-size:16.5px}
+.note p{margin:0;font-size:15px;color:var(--muted)}
+
+/* ── 報名表單 ── */
+#register{background:var(--navy);color:#fff}
+#register h2{color:#fff}
+#register .sec-tag{color:#8fd6cf}
+#register .sec-note{color:#c7d3e6}
+.form-shell{background:var(--card);color:var(--ink);border-radius:20px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+@media(max-width:600px){.form-shell{padding:22px}}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend{font-weight:700;color:var(--navy);font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+legend .step{width:26px;height:26px;border-radius:50%;background:var(--amber);color:#3d2a07;font-size:14px;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:6px}
+label.f .req{color:var(--danger);margin-left:3px}
+label.f .opt{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,138,131,.18)}
+.invalid input,.invalid select{border-color:var(--danger)}
+.err{display:none;color:var(--danger);font-size:13px;margin-top:4px}
+.invalid .err{display:block}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* 課別選擇卡 */
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:640px){.pick{grid-template-columns:1fr}}
+.pick label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.pick label:hover{border-color:var(--teal)}
+.pick input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.pick label:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.pick .t{font-weight:700;color:var(--navy);font-size:15px;line-height:1.45}
+.pick .d{font-size:13.5px;color:var(--muted)}
+.pick-wrap.invalid .pick label{border-color:#e6b4ab}
+
+/* 學分切換 */
+.credit-box{border:1.5px dashed var(--teal);border-radius:14px;padding:18px 20px;background:#f6fbfa}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;color:var(--navy)}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .track-ui{width:46px;height:26px;border-radius:999px;background:#c9c2b3;position:relative;transition:background .2s;flex:none}
+.switch .track-ui::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + .track-ui{background:var(--teal)}
+.switch input:checked + .track-ui::after{transform:translateX(20px)}
+.switch input:focus-visible + .track-ui{outline:3px solid var(--amber);outline-offset:2px}
+.credit-fields{display:none;margin-top:16px}
+.credit-box.on .credit-fields{display:grid}
+
+.radio-row{display:flex;gap:18px;flex-wrap:wrap}
+.radio-row label{display:flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
+.radio-row input{accent-color:var(--teal);width:17px;height:17px}
+
+/* 個資 */
+.privacy{border:1px solid var(--line);border-radius:12px;background:var(--paper);max-height:220px;overflow:auto;padding:16px 18px;font-size:14px;color:#3b4350}
+.privacy h5{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.privacy ol{margin:0;padding-left:1.3em}
+.privacy li{margin:4px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer}
+.agree input{width:19px;height:19px;margin-top:4px;accent-color:var(--teal);flex:none}
+
+.submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:8px;padding-top:24px}
+.submit-row .btn-primary{background:var(--amber);color:#2b1d04;box-shadow:0 6px 16px rgba(232,162,58,.35);font-size:17px;padding:14px 34px}
+.submit-row .btn-primary:hover{background:#f0b155}
+.submit-row .btn[disabled]{opacity:.6;cursor:wait}
+.form-msg{font-size:14.5px}
+.form-msg.error{color:var(--danger)}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(43,29,4,.25);border-top-color:#2b1d04;border-radius:50%;animation:spin .8s linear infinite;display:none}
+.loading .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 成功畫面 */
+.done{display:none;text-align:center;padding:24px 8px}
+.done.show{display:block}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;margin:0 auto 16px}
+.done h3{color:var(--navy);font-size:24px;margin:0 0 8px}
+.done p{color:var(--muted);margin:0 0 6px}
+.done .ticket{display:inline-block;margin:16px 0;padding:14px 22px;border:1.5px dashed var(--teal);border-radius:12px;text-align:left;font-size:14.5px;background:#f6fbfa}
+.done .ticket div{margin:2px 0}
+.qr-list{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:8px 0 20px}
+.qr-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;width:220px;text-align:center}
+.qr-item img{width:180px;height:180px;display:block;margin:0 auto 8px;image-rendering:pixelated}
+.qr-item b{display:block;color:var(--navy);font-size:14px;line-height:1.4}
+.qr-item span{font-size:12.5px;color:var(--muted)}
+.qr-item .online{height:180px;display:grid;place-items:center;background:var(--teal-soft);border-radius:10px;margin-bottom:8px;color:var(--teal);font-weight:700;font-size:14px}
+
+/* FAQ / 聯絡 */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.contact .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.contact h4{margin:0 0 6px;color:var(--navy)}
+.contact p{margin:0;font-size:15px;color:var(--muted)}
+
+footer{background:#0f2342;color:#aebbd0;padding:32px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ── 浮動報名鈕 ── */
+.fab{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:999px;background:var(--amber);color:#2b1d04;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 10px 28px rgba(22,50,92,.28),0 0 0 4px rgba(255,255,255,.7);transition:transform .25s,opacity .25s}
+.fab:hover{transform:translateY(-2px)}
+.fab .pulse{position:relative;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.fab .pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--navy);opacity:.6;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.fab.hide{opacity:0;transform:translateY(24px);pointer-events:none}
+@media(max-width:600px){.fab{left:16px;right:16px;bottom:16px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fab .pulse::after{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h6l2 2h8v14H4z"/><path d="M4 10h16"/></svg>
+      </span>
+      116年度檔案研習班
+    </a>
+    <nav class="nav" aria-label="主選單">
+      <a href="#tracks">班別介紹</a>
+      <a href="#sessions">梯次時程</a>
+      <a href="#venues">上課地點</a>
+      <a href="#notice">報名須知</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+    <a class="btn btn-primary" href="#register" style="padding:8px 18px;font-size:14.5px">線上報名</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>國家發展委員會檔案管理局 主辦</span>
+      <h1><small>116 年度</small>檔案立案編目與<br>清理鑑定研習班</h1>
+      <p class="lead">從立案、編目到清理鑑定，B 級建立基礎知能，C 級深化實作與個案研討。全年 8 梯次，實體與視訊並行，歡迎各機關檔案管理人員報名。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#register">立即報名
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#sessions">查看梯次</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>梯次（實體 7・視訊 1）</span></div>
+        <div class="stat"><b>1,080</b><span>預估培訓名額</span></div>
+        <div class="stat"><b>4</b><span>上課地點</span></div>
+      </div>
+    </div>
+    <!-- 甲案：卷宗、標籤、書冊與檔案架 -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="380" height="320" rx="18" fill="#efe8d8"/>
+        <!-- 檔案架 -->
+        <rect x="40" y="76" width="340" height="8" rx="2" fill="#16325c"/>
+        <rect x="40" y="196" width="340" height="8" rx="2" fill="#16325c"/>
+        <rect x="40" y="316" width="340" height="8" rx="2" fill="#16325c"/>
+        <!-- 上層 檔案盒 -->
+        <g>
+          <rect x="56" y="104" width="46" height="92" rx="4" fill="#1f8a83"/>
+          <rect x="66" y="118" width="26" height="14" rx="2" fill="#fffdf8"/>
+          <rect x="106" y="96" width="46" height="100" rx="4" fill="#24477d"/>
+          <rect x="116" y="110" width="26" height="14" rx="2" fill="#fffdf8"/>
+          <rect x="156" y="110" width="40" height="86" rx="4" fill="#1f8a83" opacity=".75"/>
+          <rect x="165" y="124" width="22" height="12" rx="2" fill="#fffdf8"/>
+          <rect x="200" y="100" width="46" height="96" rx="4" fill="#16325c"/>
+          <rect x="210" y="114" width="26" height="14" rx="2" fill="#e8a23a"/>
+          <!-- 傾斜書冊 -->
+          <rect x="262" y="104" width="22" height="92" rx="3" fill="#e8a23a" transform="rotate(-12 273 196)"/>
+          <rect x="300" y="100" width="20" height="96" rx="3" fill="#24477d"/>
+          <rect x="324" y="108" width="20" height="88" rx="3" fill="#1f8a83"/>
+          <rect x="348" y="116" width="18" height="80" rx="3" fill="#c9c2b3"/>
+        </g>
+        <!-- 下層 卷宗堆疊 -->
+        <g>
+          <path d="M60 300 h110 v-58 h-62 l-8 -10 h-40z" fill="#e8a23a"/>
+          <path d="M64 304 h110 v-52 h-110z" fill="#fbecd2"/>
+          <path d="M60 310 h116 v-46 h-116z" fill="#f4c46e"/>
+          <rect x="74" y="278" width="60" height="6" rx="3" fill="#16325c" opacity=".6"/>
+          <rect x="74" y="290" width="40" height="6" rx="3" fill="#16325c" opacity=".35"/>
+          <!-- 標籤 -->
+          <path d="M200 244 h86 l18 18 -18 18 h-86z" fill="#fffdf8" stroke="#16325c" stroke-width="2"/>
+          <circle cx="214" cy="262" r="5" fill="#1f8a83"/>
+          <rect x="226" y="256" width="50" height="5" rx="2.5" fill="#16325c"/>
+          <rect x="226" y="266" width="34" height="5" rx="2.5" fill="#16325c" opacity=".4"/>
+          <!-- 檔案盒（鑑定後保管） -->
+          <rect x="318" y="246" width="54" height="64" rx="5" fill="#16325c"/>
+          <rect x="330" y="258" width="30" height="16" rx="2" fill="#fffdf8"/>
+          <rect x="336" y="264" width="18" height="4" rx="2" fill="#1f8a83"/>
+        </g>
+        <!-- 頂部標籤 -->
+        <path d="M290 18 h86 a8 8 0 0 1 8 8 v30 l-14 -8 -14 8 v-30 h-66z" fill="#e8a23a"/>
+        <text x="306" y="42" font-family="Noto Sans TC,sans-serif" font-size="15" font-weight="700" fill="#2b1d04">116</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 班別介紹 -->
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">COURSE TRACKS</div><h2>班別介紹</h2></div>
+      <p class="sec-note">課名、節次及講義以檔案管理局核定版本為準，課表公告後將於本頁更新下載。</p>
+    </div>
+    <div class="tracks">
+      <article class="track">
+        <h3>B 級研習班｜基礎知能</h3>
+        <div class="meta"><span class="chip">2 天・12 小時</span><span class="chip">實體 3 梯・每梯 100 人</span><span class="chip">視訊 1 梯・300 人</span></div>
+        <p>以共同課表建立檔案立案編目、清理鑑定及政治檔案議題的基礎知能，由檔案管理局講師授課。</p>
+        <div class="days">
+          <div class="day"><b>第 1 天</b><span>上午｜檔案立案及實務（3 小時）<br>下午｜檔案編目及實務（3 小時）</span></div>
+          <div class="day"><b>第 2 天</b><span>檔案清理與鑑定（3 小時）<br>政治檔案議題（3 小時）</span></div>
+        </div>
+      </article>
+      <article class="track c">
+        <h3>C 級研習班｜實作與個案研討</h3>
+        <div class="meta"><span class="chip">3 天・17 小時課程 + 1 小時館內導覽</span><span class="chip">分 2 組・每梯 120 人</span></div>
+        <p>按組提供實作、個案研討與館內導覽，協助學員將研習內容應用於機關檔案管理工作。</p>
+        <div class="days">
+          <div class="day"><b>立案編目組</b><span>專題研討、編排與描述、分類與保存年限區分表、實作、點收等評鑑作業、種子教師分享</span></div>
+          <div class="day"><b>清理鑑定組</b><span>專題研討、理論與實務研討、鑑定實務、銷毀個案、鑑定與清理評鑑、種子教師分享</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 梯次 -->
+<section id="sessions" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">SCHEDULE</div><h2>梯次與時程</h2></div>
+      <p class="sec-note">以下為 116 年暫訂月份，確切日期及報名期間依檔案管理局函知公告。</p>
+    </div>
+    <div class="sessions" id="sessionCards"></div>
+  </div>
+</section>
+
+<!-- 地點 -->
+<section id="venues">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">VENUES</div><h2>上課地點</h2></div>
+      <p class="sec-note">除線上、臺中、高雄場次外，其餘梯次均於檔案管理局辦理。各場地圖、平面圖及交通指引於錄取通知中提供。</p>
+    </div>
+    <div class="venues" id="venueCards"></div>
+  </div>
+</section>
+
+<!-- 須知 -->
+<section id="notice" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">GUIDELINES</div><h2>報名須知</h2></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>報名與錄取</h4><p>依各梯報名期間受理，截止後 3 日內彙整名冊送檔案管理局審核，核定後 3 日內以 Email 寄發錄取及注意事項。</p></div>
+      <div class="note"><h4>學習時數／教育學分</h4><p>需申請學習時數或教育學分者，請於表單開啟「申請學分」並完整填寫身分證字號等資料，以利課後登錄。</p></div>
+      <div class="note"><h4>課前準備</h4><p>講義於活動前一週開放下載；實體場次提供午餐（請於表單勾選葷素）；視訊場次請事先測試網路及設備。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 報名表單 -->
+<section id="register">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">REGISTRATION</div><h2>線上報名</h2></div>
+      <p class="sec-note">標示 <span style="color:#ffb4a6">*</span> 為必填。送出後系統將顯示報名編號，並以 Email 寄送報名確認。</p>
+    </div>
+
+    <div class="form-shell">
+      <form id="regForm" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span>選擇參加課別</legend>
+          <div class="pick-wrap" data-field="sessions">
+            <div class="pick" id="sessionPick"></div>
+            <div class="err">請至少選擇一個課別</div>
+            <div class="hint">可複選；同一課別請勿重複報名。</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span>基本資料</legend>
+          <div class="grid">
+            <div data-field="name">
+              <label class="f" for="name">姓名<span class="req">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="30" required>
+              <div class="err">請填寫姓名</div>
+            </div>
+            <div data-field="phone">
+              <label class="f" for="phone">聯絡電話<span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="02-1234-5678 #123 或 0912-345-678" required>
+              <div class="err">請填寫有效的電話號碼</div>
+            </div>
+            <div class="full" data-field="email">
+              <label class="f" for="email">Email<span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="建議使用公務信箱" required>
+              <div class="err">請填寫正確的 Email 格式</div>
+            </div>
+            <div data-field="org">
+              <label class="f" for="org">服務單位<span class="req">*</span></label>
+              <input type="text" id="org" name="org" autocomplete="organization" placeholder="機關全銜，例：○○市政府秘書處" required>
+              <div class="err">請填寫服務單位</div>
+            </div>
+            <div data-field="title">
+              <label class="f" for="title">職級<span class="req">*</span></label>
+              <select id="title" name="title" required>
+                <option value="">請選擇</option>
+                <option>簡任（10 職等以上）</option>
+                <option>薦任（6–9 職等）</option>
+                <option>委任（1–5 職等）</option>
+                <option>約聘僱人員</option>
+                <option>教師</option>
+                <option>其他</option>
+              </select>
+              <div class="err">請選擇職級</div>
+            </div>
+            <div class="full" data-field="jobTitle">
+              <label class="f" for="jobTitle">職稱<span class="opt">選填</span></label>
+              <input type="text" id="jobTitle" name="jobTitle" placeholder="例：科員、專員、檔案管理員">
+            </div>
+            <div class="full" data-field="meal" id="mealRow">
+              <label class="f">午餐需求<span class="req">*</span><span class="opt">實體場次適用</span></label>
+              <div class="radio-row">
+                <label><input type="radio" name="meal" value="葷食" checked> 葷食</label>
+                <label><input type="radio" name="meal" value="素食"> 素食</label>
+                <label><input type="radio" name="meal" value="不需用餐"> 不需用餐</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">3</span>學習時數／教育學分申請</legend>
+          <div class="credit-box" id="creditBox">
+            <label class="switch">
+              <input type="checkbox" id="credit" name="credit">
+              <span class="track-ui"></span>
+              我要申請學習時數／教育學分
+            </label>
+            <div class="hint" style="margin-left:58px">開啟後須填寫身分證字號，供課後登錄時數使用，不作其他用途。</div>
+            <div class="credit-fields grid">
+              <div data-field="idNo">
+                <label class="f" for="idNo">身分證字號<span class="req">*</span></label>
+                <input type="text" id="idNo" name="idNo" maxlength="10" autocomplete="off" placeholder="A123456789" style="text-transform:uppercase">
+                <div class="err">請填寫正確的身分證字號（或居留證號）</div>
+              </div>
+              <div data-field="creditType">
+                <label class="f" for="creditType">登錄類別<span class="req">*</span></label>
+                <select id="creditType" name="creditType">
+                  <option value="">請選擇</option>
+                  <option>公務人員終身學習時數</option>
+                  <option>教師研習時數</option>
+                  <option>其他（請於備註說明）</option>
+                </select>
+                <div class="err">請選擇登錄類別</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <label class="f" for="note">備註<span class="opt">選填</span></label>
+            <textarea id="note" name="note" rows="2" maxlength="300" placeholder="如有無障礙需求、飲食禁忌或其他事項，請於此說明"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">4</span>個人資料蒐集告知及同意</legend>
+          <div class="privacy" tabindex="0" aria-label="個人資料蒐集告知事項">
+            <h5>個人資料蒐集、處理及利用告知事項</h5>
+            <p style="margin:0 0 8px">依據《個人資料保護法》第 8 條規定，於您提供個人資料前，告知下列事項：</p>
+            <ol>
+              <li><b>蒐集機關及執行單位：</b>國家發展委員會檔案管理局（以下稱檔案管理局）；受託執行報名作業之廠商【執行廠商名稱】。</li>
+              <li><b>蒐集目的：</b>辦理「116 年度檔案立案編目與清理鑑定研習班」之報名、錄取審核、課務聯繫、通知、餐飲安排、保險、出席紀錄、研習證明及學習時數／教育學分登錄（法定特定目的代號：109 教育或訓練行政、002 人事管理）。</li>
+              <li><b>個人資料類別：</b>姓名、聯絡電話、Email、服務單位、職級、職稱、飲食需求；申請學分者另含身分證字號（C001 辨識個人者、C003 政府資料中之辨識者、C061 現行之受僱情形）。</li>
+              <li><b>利用期間：</b>自蒐集日起至本研習班履約完成並依檔案管理局指示移交後，即予刪除或銷毀，最遲不逾契約約定期限。</li>
+              <li><b>利用地區：</b>中華民國境內。</li>
+              <li><b>利用對象及方式：</b>僅供檔案管理局及受託執行廠商於上述目的範圍內，以電子或紙本方式利用；申請學分者之資料將提供至時數登錄所需之主管機關系統。公開錄取名單僅揭露經檔案管理局確認之欄位，不揭露聯絡資料。</li>
+              <li><b>當事人權利：</b>您得依《個人資料保護法》第 3 條規定，向執行單位請求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理利用或刪除您的個人資料。</li>
+              <li><b>不提供之影響：</b>您得自由選擇是否提供資料；若未提供必要欄位，將無法完成報名、錄取通知或學分登錄。</li>
+            </ol>
+          </div>
+          <div data-field="agree">
+            <label class="agree"><input type="checkbox" id="agree" name="agree">
+              <span>我已閱讀並瞭解上述個人資料蒐集告知事項，同意於上述目的範圍內蒐集、處理及利用本人個人資料。<span style="color:var(--danger)">*</span></span></label>
+            <div class="err" style="margin-left:29px">請勾選同意個人資料蒐集告知事項</div>
+          </div>
+        </fieldset>
+
+        <!-- 防機器人欄位（使用者看不到） -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn"><span class="spinner"></span><span class="label">確認送出報名</span></button>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <div class="done" id="done" tabindex="-1">
+        <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3>報名資料已送出</h3>
+        <p id="mailNote">感謝您的報名！報名確認信已寄至您的 Email（若未收到，請檢查垃圾郵件匣）。</p>
+        <p>本畫面為<b>報名確認</b>，錄取結果將於報名截止後經檔案管理局核定再另行通知。</p>
+        <div class="ticket" id="ticket"></div>
+        <p style="font-weight:700;color:var(--navy);margin-top:8px">您的報到 QR Code</p>
+        <p style="font-size:14px">確認信中也附有相同 QR Code；實體課程當天請出示給工作人員掃描報到。建議截圖保存。</p>
+        <div class="qr-list" id="qrList"></div>
+        <div><button class="btn btn-ghost" id="againBtn" type="button">再報名一位</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="sec-tag">FAQ</div><h2>常見問題</h2></div></div>
+    <div class="faq">
+      <details><summary>報名後就代表錄取了嗎？</summary><p>不是。報名截止後，執行單位依檔案管理局錄取原則彙整名冊送審，核定後 3 日內以 Email 通知錄取者。</p></details>
+      <details><summary>可以同時報名多個梯次嗎？</summary><p>可以複選，但最終錄取依檔案管理局錄取原則辦理，可能優先錄取尚未參訓者。</p></details>
+      <details><summary>不需要學分，也要填身分證字號嗎？</summary><p>不需要。僅開啟「申請學習時數／教育學分」時才須填寫身分證字號。</p></details>
+      <details><summary>視訊課程需要什麼設備？</summary><p>需具備可穩定上網的電腦、喇叭或耳機；平台連結及測試說明將於錄取通知中提供。</p></details>
+      <details><summary>報名資料填錯了怎麼辦？</summary><p>請於上班時間（08:30–17:30）聯繫報名窗口，告知報名編號以協助更正，請勿重複送出。</p></details>
+    </div>
+    <div class="contact">
+      <div class="box"><h4>報名及課程諮詢</h4><p>【執行廠商名稱】報名窗口<br>電話：【待填】｜Email：【待填】<br>服務時間：週一至週五 08:30–17:30</p></div>
+      <div class="box"><h4>主辦單位</h4><p>國家發展委員會檔案管理局<br>承辦人：【待填】</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>主辦｜國家發展委員會檔案管理局　　執行｜【執行廠商名稱】</span>
+    <span>© 116 年度檔案立案編目與清理鑑定研習班</span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#register" aria-label="前往線上報名">
+  <span class="pulse" aria-hidden="true"></span>立即報名
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+
+<script>
+/* ================= 設定區（只需修改這裡） ================= */
+// 部署 Google Apps Script 後取得的網頁應用程式網址（…/exec）。留空則為「示範模式」，不會真的寫入。
+const GAS_URL = "";
+
+// 地點：除線上、高雄、台中，其他場都在檔管局
+const VENUES = {
+  archives:{name:"檔案管理局",  addr:"新北市新莊區中平路 439 號南棟（1 樓檔案教室）【地址請與局方確認】", note:"C 級全部梯次、B 級本局場", icon:"building"},
+  taichung:{name:"臺中場",     addr:"臺中市政府合辦場地【確切地點待公告】", note:"B 級實體", icon:"pin"},
+  kaohsiung:{name:"高雄場",    addr:"高雄市政府合辦場地【確切地點待公告】", note:"B 級實體", icon:"pin"},
+  online:{name:"線上視訊",      addr:"視訊平台連結於錄取通知中提供", note:"B 級視訊", icon:"screen"}
+};
+
+// 梯次：日期確定後把 when 改成實際日期即可，例如 "116/03/10（三）–03/12（五）"
+const SESSIONS = [
+  {id:"C-A1", level:"C", title:"C 級｜立案編目組 第 1 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
+  {id:"C-A2", level:"C", title:"C 級｜立案編目組 第 2 梯", when:"116 年 3 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
+  {id:"C-D1", level:"C", title:"C 級｜清理鑑定組 第 1 梯", when:"116 年 4 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
+  {id:"C-D2", level:"C", title:"C 級｜清理鑑定組 第 2 梯", when:"116 年 5 月（日期待公告）", days:"3 天・18 小時", venue:"archives", cap:120},
+  {id:"B-TC", level:"B", title:"B 級｜實體 臺中場",        when:"116 年 7 月（日期待公告）", days:"2 天・12 小時", venue:"taichung", cap:100},
+  {id:"B-KH", level:"B", title:"B 級｜實體 高雄場",        when:"116 年 8 月（日期待公告）", days:"2 天・12 小時", venue:"kaohsiung", cap:100},
+  {id:"B-AR", level:"B", title:"B 級｜實體 檔管局場",      when:"116 年 10 月（日期待公告）", days:"2 天・12 小時", venue:"archives", cap:100},
+  {id:"B-OL", level:"B", title:"B 級｜視訊課程",           when:"116 年 11 月（日期待公告）", days:"2 天・12 小時", venue:"online", cap:300}
+];
+/* ========================================================== */
+
+const ICONS = {
+  cal:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f8a83" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  building:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16325c" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1M14 10h1M9 14h1M14 14h1M10 21v-3h4v3"/></svg>',
+  screen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16325c" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  bigpin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16325c" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 梯次卡
+document.getElementById("sessionCards").innerHTML = SESSIONS.map((s,i)=>{
+  const v = VENUES[s.venue];
+  const tabCls = s.venue==="online" ? "online" : (s.venue==="archives" ? "" : "region");
+  return `<div class="s-card">
+    <span class="tab ${tabCls}">${esc(v.name)}</span>
+    <span class="no">第 ${i+1} 梯</span>
+    <h4>${esc(s.title)}</h4>
+    <div class="row">${ICONS.cal}<span>${esc(s.when)}</span></div>
+    <div class="row">${ICONS.clock}<span>${esc(s.days)}</span></div>
+    <div class="row">${ICONS.pin}<span>${esc(v.name)}</span></div>
+    <div class="cap"><span>名額</span><b>${s.cap} 人</b></div>
+  </div>`;
+}).join("");
+
+// 地點卡
+document.getElementById("venueCards").innerHTML = Object.values(VENUES).map(v=>`
+  <div class="venue"><div class="ico">${v.icon==="building"?ICONS.building:v.icon==="screen"?ICONS.screen:ICONS.bigpin}</div>
+  <h4>${esc(v.name)}</h4><p>${esc(v.addr)}</p><div class="which">${esc(v.note)}</div></div>`).join("");
+
+// 課別選擇
+document.getElementById("sessionPick").innerHTML = SESSIONS.map(s=>{
+  const v = VENUES[s.venue];
+  return `<label><input type="checkbox" name="sessions" value="${esc(s.id)}">
+    <span><span class="t">${esc(s.title)}</span><br><span class="d">${esc(s.when)}・${esc(v.name)}</span></span></label>`;
+}).join("");
+
+const form = document.getElementById("regForm");
+const creditBox = document.getElementById("creditBox");
+const creditCb = document.getElementById("credit");
+const mealRow = document.getElementById("mealRow");
+
+creditCb.addEventListener("change", ()=>{
+  creditBox.classList.toggle("on", creditCb.checked);
+  if(creditCb.checked) document.getElementById("idNo").focus();
+});
+
+// 只選線上場次時隱藏午餐欄
+function syncMeal(){
+  const picked = [...form.querySelectorAll('input[name=sessions]:checked')].map(i=>i.value);
+  const needMeal = picked.length===0 || picked.some(id => SESSIONS.find(s=>s.id===id).venue!=="online");
+  mealRow.style.display = needMeal ? "" : "none";
+}
+form.addEventListener("change", e=>{
+  if(e.target.name==="sessions") syncMeal();
+  const box = e.target.closest("[data-field]");
+  if(box && box.classList.contains("invalid")) validate(box.dataset.field);
+});
+form.addEventListener("input", e=>{
+  const box = e.target.closest("[data-field]");
+  if(box && box.classList.contains("invalid")) validate(box.dataset.field);
+});
+
+// 身分證字號（含新式居留證）檢核
+function checkTwId(id){
+  id = id.toUpperCase();
+  if(!/^[A-Z][1289]\d{8}$/.test(id)) return false;
+  const map = "ABCDEFGHJKLMNPQRSTUVXYWZIO";
+  const n = map.indexOf(id[0]) + 10;
+  let sum = Math.floor(n/10) + (n%10)*9;
+  const w = [8,7,6,5,4,3,2,1];
+  for(let i=1;i<9;i++) sum += Number(id[i])*w[i-1];
+  sum += Number(id[9]);
+  return sum % 10 === 0;
+}
+
+const rules = {
+  sessions: ()=> form.querySelectorAll('input[name=sessions]:checked').length>0,
+  name:  ()=> form.name.value.trim().length>=2,
+  phone: ()=> /^[0-9()+\-#\s]{8,20}$/.test(form.phone.value.trim()) && form.phone.value.replace(/\D/g,"").length>=8,
+  email: ()=> /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()),
+  org:   ()=> form.org.value.trim().length>=2,
+  title: ()=> !!form.title.value,
+  idNo:  ()=> !creditCb.checked || checkTwId(form.idNo.value.trim()),
+  creditType: ()=> !creditCb.checked || !!form.creditType.value,
+  agree: ()=> form.agree.checked
+};
+function validate(key){
+  const ok = rules[key]();
+  const box = form.querySelector(`[data-field="${key}"]`);
+  if(box) box.classList.toggle("invalid", !ok);
+  return ok;
+}
+
+const msg = document.getElementById("formMsg");
+const btn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  msg.textContent = ""; msg.className = "form-msg";
+  let firstBad = null;
+  for(const k of Object.keys(rules)){
+    if(!validate(k) && !firstBad) firstBad = form.querySelector(`[data-field="${k}"]`);
+  }
+  if(firstBad){
+    msg.textContent = "尚有欄位需要確認，請檢查紅字提示。"; msg.classList.add("error");
+    firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+    const f = firstBad.querySelector("input,select"); if(f) setTimeout(()=>f.focus({preventScroll:true}),350);
+    return;
+  }
+  if(form.website.value) return; // 機器人
+
+  const picked = [...form.querySelectorAll('input[name=sessions]:checked')].map(i=>i.value);
+  const payload = {
+    sessions: picked.map(id=>{ const s=SESSIONS.find(x=>x.id===id); return {id:s.id, title:s.title, when:s.when, venue:VENUES[s.venue].name}; }),
+    name: form.name.value.trim(),
+    phone: form.phone.value.trim(),
+    email: form.email.value.trim(),
+    org: form.org.value.trim(),
+    title: form.title.value,
+    jobTitle: form.jobTitle.value.trim(),
+    meal: mealRow.style.display==="none" ? "（線上場次）" : form.meal.value,
+    credit: creditCb.checked ? "是" : "否",
+    idNo: creditCb.checked ? form.idNo.value.trim().toUpperCase() : "",
+    creditType: creditCb.checked ? form.creditType.value : "",
+    note: form.note.value.trim(),
+    agree: "同意",
+    userAgent: navigator.userAgent.slice(0,180)
+  };
+
+  btn.disabled = true; btn.classList.add("loading"); btn.querySelector(".label").textContent = "送出中…";
+  try{
+    let result;
+    if(!GAS_URL){
+      await new Promise(r=>setTimeout(r,700));
+      result = {ok:true, regNo:"DEMO-"+Date.now().toString().slice(-6), demo:true, mailed:false,
+        tickets: payload.sessions.map(s=>{ const t=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,"0")).join("");
+          let u; try{ u=new URL("checkin.html?t="+t, location.href).href; }catch(e){ u="checkin.html?t="+t; } return {...s, token:t, url:u}; })};
+    }else{
+      const res = await fetch(GAS_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+      result = await res.json();
+    }
+    if(!result.ok) throw new Error(result.error || "送出失敗");
+    showDone(payload, result);
+  }catch(err){
+    msg.textContent = "送出失敗：" + (err.message || "網路異常") + "。請稍後再試，或聯繫報名窗口。";
+    msg.classList.add("error");
+  }finally{
+    btn.disabled = false; btn.classList.remove("loading"); btn.querySelector(".label").textContent = "確認送出報名";
+  }
+});
+
+function maskId(id){ return id ? id.slice(0,2)+"******"+id.slice(-2) : ""; }
+function showDone(p, r){
+  form.style.display = "none";
+  const d = document.getElementById("done");
+  document.getElementById("ticket").innerHTML =
+    `<div><b>報名編號：</b>${esc(r.regNo)}${r.demo?'<span style="color:#b4412f">（示範模式，未寫入）</span>':""}</div>
+     <div><b>姓名：</b>${esc(p.name)}</div>
+     <div><b>單位：</b>${esc(p.org)}</div>
+     <div><b>課別：</b>${p.sessions.map(s=>esc(s.title)).join("、")}</div>
+     ${p.credit==="是"?`<div><b>申請學分：</b>${esc(p.creditType)}（${esc(maskId(p.idNo))}）</div>`:""}
+     ${r.skipped && r.skipped.length?`<div style="color:#b4412f"><b>已報名過、本次略過：</b>${r.skipped.map(esc).join("、")}</div>`:""}`;
+  if(r.demo) document.getElementById("mailNote").innerHTML = "示範模式：未實際寄出確認信。串接 Google Sheet 後，系統會自動寄出含 QR Code 的確認信。";
+  else if(r.mailed===false) document.getElementById("mailNote").textContent = "報名已完成，但確認信寄送失敗，報名窗口將再與您聯繫；請先截圖保存本頁。";
+  document.getElementById("qrList").innerHTML = (r.tickets||[]).map(t=>{
+    let img = "";
+    if(t.venue==="線上視訊") img = '<div class="online">線上課程<br>連結另行通知</div>';
+    else if(window.qrcode){ const q=qrcode(0,"M"); q.addData(t.url); q.make(); img = q.createImgTag(6,0).replace("<img",'<img alt="報到 QR Code"'); }
+    else img = `<div class="online"><a href="${esc(t.url)}">開啟報到憑證</a></div>`;
+    return `<div class="qr-item">${img}<b>${esc(t.title)}</b><span>${esc(t.when||t.date||"")}</span></div>`;
+  }).join("");
+  d.classList.add("show"); d.focus();
+  d.scrollIntoView({behavior:"smooth", block:"center"});
+}
+document.getElementById("againBtn").addEventListener("click", ()=>{
+  form.reset(); creditBox.classList.remove("on"); syncMeal();
+  form.querySelectorAll(".invalid").forEach(x=>x.classList.remove("invalid"));
+  document.getElementById("done").classList.remove("show");
+  form.style.display = "";
+  document.getElementById("register").scrollIntoView({behavior:"smooth"});
+});
+
+// 浮動報名鈕：進入報名區時自動隱藏
+const fab = document.getElementById("fab");
+const regSec = document.getElementById("register");
+new IntersectionObserver(([en])=> fab.classList.toggle("hide", en.isIntersecting), {threshold:0.15}).observe(regSec);
+</script>
+</body>
+</html>
